@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taina Sychocki — Editor de Vídeo & Produção Audiovisual</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ed;
+    --cream: #e8e3da;
+    --accent: #c8ff00;
+    --accent2: #ff3c5f;
+    --gray: #2a2a2a;
+    --gray2: #1a1a1a;
+    --text-muted: #888;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: var(--black) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 100px;
+    font-weight: 700 !important;
+    transition: transform 0.2s, background 0.2s !important;
+  }
+
+  .nav-cta:hover { transform: scale(1.04); background: #d4ff1a !important; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(200,255,0,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 60%, rgba(255,60,95,0.05) 0%, transparent 70%);
+    z-index: 0;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(200,255,0,0.1);
+    border: 1px solid rgba(200,255,0,0.3);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    width: fit-content;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-tag-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+
+  .hero-name span {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+  }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 3rem;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-desc {
+    max-width: 400px;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .hero-desc strong { color: var(--white); font-weight: 500; }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    text-align: right;
+  }
+
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    z-index: 1;
+    animation: fadeIn 1.5s 1s ease both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--text-muted), transparent);
+    animation: scrollDown 1.5s infinite;
+  }
+
+  @keyframes scrollDown {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 1.2rem 0;
+    overflow: hidden;
+    background: var(--gray2);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 20s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .marquee-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SOBRE */
+  #sobre {
+    padding: 8rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .sobre-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 2rem;
+  }
+
+  .sobre-heading em {
+    font-style: italic;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.5);
+    font-weight: 400;
+  }
+
+  .sobre-text {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+  }
+
+  .sobre-text strong { color: var(--white); font-weight: 500; }
+
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+
+  .skill-tag {
+    padding: 0.4rem 1rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 100px;
+    font-size: 0.82rem;
+    color: var(--white);
+    transition: all 0.2s;
+  }
+
+  .skill-tag:hover {
+    background: rgba(200,255,0,0.08);
+    border-color: rgba(200,255,0,0.3);
+    color: var(--accent);
+  }
+
+  .sobre-visual {
+    position: relative;
+  }
+
+  .sobre-card-main {
+    background: var(--gray2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .sobre-photo-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a1a 0%, #111 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+    position: relative;
+  }
+
+  .sobre-photo-placeholder input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .sobre-photo-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+  }
+
+  .photo-icon {
+    width: 56px; height: 56px;
+    border: 2px dashed rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .photo-hint {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .sobre-badge {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    background: var(--accent);
+    color: var(--black);
+    border-radius: 16px;
+    padding: 1rem 1.5rem;
+    font-family: var(--font-display);
+  }
+
+  .sobre-badge-num {
+    font-size: 2rem;
+    font-weight: 800;
+    display: block;
+    line-height: 1;
+  }
+
+  .sobre-badge-text {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* EXPERIÊNCIA */
+  #experiencia {
+    padding: 8rem 3rem;
+    background: var(--gray2);
+  }
+
+  .exp-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .exp-grid {
+    display: grid;
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .exp-item {
+    background: var(--gray2);
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 180px 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    transition: background 0.2s;
+  }
+
+  .exp-item:hover { background: rgba(255,255,255,0.02); }
+
+  .exp-period {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    padding-top: 0.2rem;
+  }
+
+  .exp-period strong {
+    display: block;
+    color: var(--white);
+    font-size: 0.88rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .exp-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .exp-company {
+    font-size: 0.88rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .exp-bullets li {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    display: flex;
+    gap: 0.6rem;
+    line-height: 1.5;
+  }
+
+  .exp-bullets li::before {
+    content: '—';
+    color: rgba(200,255,0,0.4);
+    flex-shrink: 0;
+  }
+
+  .exp-duration {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    padding-top: 0.2rem;
+    white-space: nowrap;
+  }
+
+  /* PORTFÓLIO */
+  #portfolio {
+    padding: 8rem 3rem;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .portfolio-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 3rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    padding: 0.5rem 1.25rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 100px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+  }
+
+  .tab-btn:hover {
+    background: rgba(255,255,255,0.06);
+    color: var(--white);
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--black);
+    font-weight: 700;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  .portfolio-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--gray2);
+    border: 1px solid rgba(255,255,255,0.06);
+    aspect-ratio: 16/9;
+    cursor: pointer;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .portfolio-item:hover { transform: scale(1.02); border-color: rgba(200,255,0,0.3); }
+
+  .portfolio-item video,
+  .portfolio-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Instagram Reel item */
+  .portfolio-item-reel {
+    aspect-ratio: auto;
+    height: 640px;
+    cursor: default;
+    background: #000;
+  }
+
+  .portfolio-item-reel:hover { transform: none; border-color: rgba(200,255,0,0.3); }
+
+  .portfolio-item-reel iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #000;
+  }
+
+  .reel-badge {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.6rem;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(8px);
+    color: var(--accent);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+    border: 1px solid rgba(200,255,0,0.25);
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .portfolio-item-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+    display: flex;
+    align-items: flex-end;
+    padding: 1.2rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .portfolio-item:hover .portfolio-item-overlay { opacity: 1; }
+
+  .portfolio-item-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  .portfolio-item-type {
+    font-size: 0.72rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .portfolio-empty {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 5rem 2rem;
+    border: 1px dashed rgba(255,255,255,0.08);
+    border-radius: 16px;
+  }
+  .empty-icon { font-size: 2.5rem; opacity: 0.4; }
+  .empty-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--text-muted); }
+  .empty-sub { font-size: 0.82rem; color: rgba(255,255,255,0.25); }
+
+  .portfolio-upload-zone {
+    border: 2px dashed rgba(255,255,255,0.1);
+    border-radius: 16px;
+    aspect-ratio: 16/9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    background: rgba(255,255,255,0.01);
+  }
+
+  .portfolio-upload-zone:hover {
+    border-color: rgba(200,255,0,0.4);
+    background: rgba(200,255,0,0.03);
+  }
+
+  .portfolio-upload-zone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .upload-icon {
+    font-size: 2rem;
+  }
+
+  .upload-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .upload-subtext {
+    font-size: 0.75rem;
+    color: rgba(200,255,0,0.6);
+    font-weight: 500;
+  }
+
+  /* VIDEO MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal-content {
+    max-width: 900px;
+    width: 100%;
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: -3rem;
+    right: 0;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+
+  .modal-close:hover { opacity: 1; }
+
+  .modal-content video {
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  /* SERVIÇOS */
+  #servicos {
+    padding: 8rem 3rem;
+    background: var(--gray2);
+  }
+
+  .serv-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .serv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 3.5rem;
+  }
+
+  .serv-card {
+    background: var(--black);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 2.5rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .serv-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .serv-card:hover::before { transform: scaleX(1); }
+  .serv-card:hover { border-color: rgba(200,255,0,0.1); }
+
+  .serv-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .serv-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  .serv-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .serv-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+  }
+
+  .serv-tool {
+    padding: 0.25rem 0.7rem;
+    background: rgba(200,255,0,0.07);
+    border: 1px solid rgba(200,255,0,0.15);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  /* CONTATO */
+  #contato {
+    padding: 8rem 3rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .contato-heading {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+  }
+
+  .contato-heading span {
+    color: var(--accent);
+  }
+
+  .contato-sub {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    font-weight: 300;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .contato-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 4rem;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent);
+    color: var(--black);
+    padding: 1rem 2.5rem;
+    border-radius: 100px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(200,255,0,0.25);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--white);
+    padding: 1rem 2.5rem;
+    border-radius: 100px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1px solid rgba(255,255,255,0.15);
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.3);
+  }
+
+  .contato-links {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .contato-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+
+  .contato-link:hover { transform: translateY(-3px); }
+
+  .contato-link-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .contato-link-value {
+    font-size: 0.95rem;
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .footer-copy {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 12px;
+    object-fit: contain;
+  }
+
+  .lightbox-close {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* DELETE BUTTON */
+  .delete-btn {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    background: rgba(255,60,95,0.9);
+    border: none;
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 10;
+  }
+
+  .portfolio-item:hover .delete-btn { opacity: 1; }
+
+  /* WHATSAPP FLOATING WIDGET */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 1.8rem;
+    right: 1.8rem;
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+    z-index: 999;
+    transition: transform 0.25s, box-shadow 0.25s;
+    text-decoration: none;
+    animation: waPulse 2.5s infinite;
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 32px rgba(37, 211, 102, 0.55);
+    animation: none;
+  }
+
+  .whatsapp-float svg {
+    width: 32px;
+    height: 32px;
+    fill: white;
+  }
+
+  .whatsapp-tooltip {
+    position: absolute;
+    right: 72px;
+    top: 50%;
+    transform: translateY(-50%) translateX(8px);
+    background: var(--black);
+    color: var(--white);
+    padding: 0.6rem 1rem;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .whatsapp-tooltip::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+    width: 10px;
+    height: 10px;
+    background: var(--black);
+    border-right: 1px solid rgba(255,255,255,0.08);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .whatsapp-float:hover .whatsapp-tooltip {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4), 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    50% { box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4), 0 0 0 14px rgba(37, 211, 102, 0); }
+  }
+
+  @media (max-width: 600px) {
+    .whatsapp-float { bottom: 1.2rem; right: 1.2rem; width: 54px; height: 54px; }
+    .whatsapp-float svg { width: 28px; height: 28px; }
+    .whatsapp-tooltip { display: none; }
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--accent);
+    color: var(--black);
+    padding: 0.75rem 1.5rem;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    z-index: 9999;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 0 1.5rem 4rem; }
+    .hero-bottom { flex-direction: column; align-items: flex-start; gap: 2rem; }
+    .hero-stats { align-self: flex-start; }
+    #sobre { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+    .sobre-badge { bottom: 1rem; right: 1rem; }
+    #experiencia, #portfolio, #servicos, #contato { padding: 5rem 1.5rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .exp-duration { display: none; }
+    .serv-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TS.</div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#contato" class="nav-cta">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-tag">
+    <span class="hero-tag-dot"></span>
+    Disponível para novos projetos
+  </div>
+  <h1 class="hero-name">
+    Taina<br>
+    <span>Sychocki</span>
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      <strong>Editor de Vídeo · Conteúdo para Redes Sociais</strong><br>
+      Produção Audiovisual em Balneário Camboriú, SC.<br>
+      Transformo ideias em conteúdo que conecta marcas com pessoas.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <span class="hero-stat-num">7+</span>
+        <span class="hero-stat-label">Anos de<br>experiência</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">3</span>
+        <span class="hero-stat-label">Empresas<br>atendidas</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-dot"></span> Edição de Vídeo</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Adobe Premiere</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Instagram Reels</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Adobe Photoshop</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Conteúdo para Redes Sociais</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> CapCut</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Produção Audiovisual</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Stories & Reels</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Captação de Imagens</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Cobertura de Eventos</div>
+    <!-- Repeat for seamless loop -->
+    <div class="marquee-item"><span class="marquee-dot"></span> Edição de Vídeo</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Adobe Premiere</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Instagram Reels</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Adobe Photoshop</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Conteúdo para Redes Sociais</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> CapCut</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Produção Audiovisual</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Stories & Reels</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Captação de Imagens</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Cobertura de Eventos</div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div>
+    <div class="section-label">Sobre mim</div>
+    <h2 class="sobre-heading">
+      Criatividade com<br>
+      <em>foco em resultados</em>
+    </h2>
+    <p class="sobre-text">
+      Profissional com <strong>experiência em produção de conteúdo e mídia digital</strong>, atuando principalmente com edição de vídeos, criação de conteúdo para redes sociais e captação de imagens.
+    </p>
+    <p class="sobre-text">
+      Tenho experiência com <strong>produção audiovisual para divulgação de produtos</strong>, cobertura de eventos, stories, conteúdo para Instagram e organização de equipes de mídia.
+    </p>
+    <p class="sobre-text">
+      Busco oportunidades na área de edição de vídeo, audiovisual e mídias digitais, contribuindo com <strong>criatividade, comunicação e foco em resultados</strong>.
+    </p>
+    <div class="skills-grid">
+      <span class="skill-tag">Adobe Premiere</span>
+      <span class="skill-tag">CapCut</span>
+      <span class="skill-tag">Photoshop</span>
+      <span class="skill-tag">Reels & Stories</span>
+      <span class="skill-tag">Captação de imagens</span>
+      <span class="skill-tag">Cobertura de eventos</span>
+      <span class="skill-tag">Instagram</span>
+      <span class="skill-tag">Gestão de equipe</span>
+      <span class="skill-tag">Conteúdo institucional</span>
+    </div>
+  </div>
+  <div class="sobre-visual">
+    <div class="sobre-card-main">
+      <div class="sobre-photo-placeholder">
+        <img src="https://lh3.googleusercontent.com/d/1z-MElrKH-iWek4u9jRqr3qOYDSIIvN0W" alt="Taina Sychocki" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;" />
+      </div>
+    </div>
+    <div class="sobre-badge">
+      <span class="sobre-badge-num">7+</span>
+      <span class="sobre-badge-text">anos de exp.</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIÊNCIA -->
+<section id="experiencia">
+  <div class="exp-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Carreira</div>
+        <h2 class="section-title">Experiência</h2>
+      </div>
+    </div>
+    <div class="exp-grid">
+
+      <div class="exp-item">
+        <div class="exp-period">
+          <strong>jun 2025 — presente</strong>
+          Balneário Camboriú, SC
+        </div>
+        <div>
+          <div class="exp-title">Vendedor / Assistente de Mídia</div>
+          <div class="exp-company">CPR Motos</div>
+          <ul class="exp-bullets">
+            <li>Produção e edição de vídeos para redes sociais e divulgação de produtos</li>
+            <li>Criação de conteúdos audiovisuais voltados para mídias digitais</li>
+            <li>Captação de imagens e vídeos de motocicletas e produtos da loja</li>
+            <li>Apoio na divulgação da marca via Instagram e outras plataformas</li>
+            <li>Atendimento ao cliente e fechamento de vendas</li>
+          </ul>
+        </div>
+        <div class="exp-duration">1 ano</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">
+          <strong>jun 2024 — mai 2025</strong>
+          Camboriú, SC
+        </div>
+        <div>
+          <div class="exp-title">Chefe de Mídia</div>
+          <div class="exp-company">Gideões Missionários da Última Hora</div>
+          <ul class="exp-bullets">
+            <li>Coordenação da equipe de mídia e distribuição de demandas operacionais</li>
+            <li>Edição de vídeos para conteúdos institucionais e redes sociais</li>
+            <li>Produção de conteúdos em formato stories e materiais para mídias digitais</li>
+            <li>Captação de imagens e cobertura de eventos</li>
+          </ul>
+        </div>
+        <div class="exp-duration">1 ano</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">
+          <strong>mar 2022 — jun 2025</strong>
+          Balneário Camboriú, SC
+        </div>
+        <div>
+          <div class="exp-title">Responsável por Marketing Online e Vendedora</div>
+          <div class="exp-company">JC Distribuidora</div>
+          <ul class="exp-bullets">
+            <li>Produção de fotos de produtos para divulgação e apoio às vendas</li>
+            <li>Controle e organização de produtos e estoque</li>
+            <li>Suporte no relacionamento com clientes e apresentação de produtos</li>
+            <li>Colaboração nas demandas operacionais e comerciais da empresa</li>
+          </ul>
+        </div>
+        <div class="exp-duration">3 anos 4 meses</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">
+          <strong>fev 2019 — fev 2022</strong>
+          Balneário Camboriú, SC
+        </div>
+        <div>
+          <div class="exp-title">Gerente de Vendas</div>
+          <div class="exp-company">Maciel Motos</div>
+          <ul class="exp-bullets">
+            <li>Atendimento ao cliente e fechamento de vendas</li>
+            <li>Organização da loja e suporte às operações do dia a dia</li>
+            <li>Controle e organização de peças e produtos em estoque</li>
+            <li>Apoio na gestão do ambiente comercial</li>
+          </ul>
+        </div>
+        <div class="exp-duration">3 anos 1 mês</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PORTFÓLIO -->
+<section id="portfolio">
+  <div class="section-label">Meu trabalho</div>
+  <h2 class="section-title">Portfólio</h2>
+
+  <div class="portfolio-tabs">
+    <button class="tab-btn active" onclick="filterPortfolio('todos', this)">Todos</button>
+    <button class="tab-btn" onclick="filterPortfolio('video', this)">Vídeos</button>
+    <button class="tab-btn" onclick="filterPortfolio('foto', this)">Fotos</button>
+    <button class="tab-btn" onclick="filterPortfolio('social', this)">Redes Sociais</button>
+    <button class="tab-btn" onclick="filterPortfolio('institucional', this)">Institucional</button>
+  </div>
+
+  <!--
+  ═══════════════════════════════════════════════════════════════
+  📁 COMO ADICIONAR CONTEÚDO AO PORTFÓLIO
+  ═══════════════════════════════════════════════════════════════
+
+  1. Coloque os arquivos (imagens/vídeos) na pasta do projeto na Vercel.
+     Exemplo de estrutura:
+       /portfolio/video1.mp4
+       /portfolio/foto1.jpg
+       /portfolio/reels-cprmoto.mp4
+
+  2. Copie um dos blocos abaixo e edite:
+     - src="..."   → caminho do arquivo
+     - data-label  → nome que aparece no hover
+     - data-type   → "video" ou "foto"
+     - data-cat    → categoria: "video", "foto", "social" ou "institucional"
+
+  3. Salve e faça o deploy. Pronto!
+  ═══════════════════════════════════════════════════════════════
+  -->
+
+  <div class="portfolio-grid" id="portfolioGrid">
+
+    <!-- ──────────────────────────────────────────────── -->
+    <!-- EXEMPLO VÍDEO — duplique este bloco para vídeos -->
+    <!-- ──────────────────────────────────────────────── -->
+    <!--
+    <div class="portfolio-item" data-type="video" data-cat="social">
+      <video src="portfolio/meu-video.mp4" muted playsinline preload="metadata"></video>
+      <div class="portfolio-item-overlay">
+        <div>
+          <div class="portfolio-item-type">▶ Vídeo</div>
+          <div class="portfolio-item-label">Nome do vídeo</div>
+        </div>
+      </div>
+    </div>
+    -->
+
+    <!-- ──────────────────────────────────────────────── -->
+    <!-- EXEMPLO FOTO — duplique este bloco para fotos   -->
+    <!-- ──────────────────────────────────────────────── -->
+    <!--
+    <div class="portfolio-item" data-type="foto" data-cat="institucional">
+      <img src="portfolio/minha-foto.jpg" alt="Descrição da foto" loading="lazy" />
+      <div class="portfolio-item-overlay">
+        <div>
+          <div class="portfolio-item-type">📷 Foto</div>
+          <div class="portfolio-item-label">Nome da foto</div>
+        </div>
+      </div>
+    </div>
+    -->
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--           REELS DO INSTAGRAM               -->
+    <!-- ══════════════════════════════════════════ -->
+
+    <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
+      <span class="reel-badge">▶ Reel</span>
+      <iframe src="https://www.instagram.com/reel/DIHM1k7uVD9/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+    </div>
+
+    <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
+      <span class="reel-badge">▶ Reel</span>
+      <iframe src="https://www.instagram.com/reel/DIbv5ZeOiUx/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+    </div>
+
+    <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
+      <span class="reel-badge">▶ Reel</span>
+      <iframe src="https://www.instagram.com/reel/DHSJa55uO4n/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+    </div>
+
+    <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
+      <span class="reel-badge">▶ Reel</span>
+      <iframe src="https://www.instagram.com/reel/DFX2LMAOJgD/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+    </div>
+
+    <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
+      <span class="reel-badge">▶ Reel</span>
+      <iframe src="https://www.instagram.com/reel/DCIpPyRuFsP/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+    </div>
+
+    <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
+      <span class="reel-badge">▶ Reel</span>
+      <iframe src="https://www.instagram.com/reel/C6cYJxkRe5c/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+    </div>
+
+    <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
+      <span class="reel-badge">▶ Reel</span>
+      <iframe src="https://www.instagram.com/reel/DNoJkM3gaMY/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+    </div>
+
+    <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
+      <span class="reel-badge">▶ Reel</span>
+      <iframe src="https://www.instagram.com/reel/DCK5lvlxOdL/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+    </div>
+
+    <!-- PORTFÓLIO VAZIO — aparece quando não há itens -->
+    <div class="portfolio-empty" id="portfolioEmpty" style="display:none">
+      <div class="empty-icon">🎬</div>
+      <p class="empty-title">Em breve</p>
+      <p class="empty-sub">Conteúdos sendo adicionados</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="serv-inner">
+    <div class="section-label">O que faço</div>
+    <h2 class="section-title">Serviços</h2>
+    <div class="serv-grid">
+
+      <div class="serv-card">
+        <span class="serv-icon">🎬</span>
+        <div class="serv-title">Edição de Vídeo</div>
+        <p class="serv-desc">Edição profissional de vídeos para redes sociais, conteúdo institucional, reels, stories e materiais de divulgação.</p>
+        <div class="serv-tools">
+          <span class="serv-tool">Premiere</span>
+          <span class="serv-tool">CapCut</span>
+          <span class="serv-tool">Reels</span>
+        </div>
+      </div>
+
+      <div class="serv-card">
+        <span class="serv-icon">📸</span>
+        <div class="serv-title">Captação de Imagens</div>
+        <p class="serv-desc">Fotografia de produtos, cobertura de eventos e captação de imagens para divulgação de marcas e empresas.</p>
+        <div class="serv-tools">
+          <span class="serv-tool">Photoshop</span>
+          <span class="serv-tool">Produtos</span>
+          <span class="serv-tool">Eventos</span>
+        </div>
+      </div>
+
+      <div class="serv-card">
+        <span class="serv-icon">📱</span>
+        <div class="serv-title">Conteúdo para Redes Sociais</div>
+        <p class="serv-desc">Criação de conteúdo estratégico para Instagram, com foco em engajamento e identidade visual de marcas.</p>
+        <div class="serv-tools">
+          <span class="serv-tool">Instagram</span>
+          <span class="serv-tool">Stories</span>
+          <span class="serv-tool">Feed</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="section-label" style="justify-content:center">Vamos trabalhar juntos</div>
+  <h2 class="contato-heading">
+    Pronta para o<br>
+    <span>próximo projeto.</span>
+  </h2>
+  <p class="contato-sub">Se você procura uma profissional criativa, organizada e com foco em resultados, vamos conversar.</p>
+
+  <div class="contato-actions">
+    <a href="mailto:tainasychocki10@gmail.com" class="btn-primary" id="emailBtn">
+      ✉️ Enviar e-mail
+    </a>
+    <a href="https://wa.me/5547997573219" target="_blank" class="btn-secondary">
+      💬 WhatsApp
+    </a>
+    <a href="https://www.linkedin.com/in/taina-sychocki-097162330" target="_blank" class="btn-secondary">
+      LinkedIn →
+    </a>
+  </div>
+
+  <div class="contato-links">
+    <a href="mailto:tainasychocki10@gmail.com" class="contato-link" id="emailLink">
+      <span class="contato-link-label">E-mail</span>
+      <span class="contato-link-value" id="emailDisplay">tainasychocki10@gmail.com</span>
+    </a>
+    <a href="#" class="contato-link">
+      <span class="contato-link-label">Localização</span>
+      <span class="contato-link-value">Balneário Camboriú, SC</span>
+    </a>
+    <a href="https://wa.me/5547997573219" target="_blank" class="contato-link">
+      <span class="contato-link-label">WhatsApp</span>
+      <span class="contato-link-value">(47) 99757-3219</span>
+    </a>
+    <a href="https://www.linkedin.com/in/taina-sychocki-097162330" target="_blank" class="contato-link">
+      <span class="contato-link-label">LinkedIn</span>
+      <span class="contato-link-value">Taina Sychocki</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Taina Sychocki</div>
+  <div class="footer-copy">© 2025 · Editor de Vídeo & Produção Audiovisual</div>
+</footer>
+
+<!-- WHATSAPP FLOATING WIDGET -->
+<a href="https://wa.me/5547997573219" target="_blank" class="whatsapp-float" aria-label="Falar no WhatsApp">
+  <span class="whatsapp-tooltip">Fale comigo no WhatsApp</span>
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16.003 0C7.166 0 .005 7.16.005 15.997c0 2.823.738 5.583 2.144 8.018L0 32l8.196-2.144a15.93 15.93 0 0 0 7.807 1.99h.007C24.838 31.846 32 24.685 32 15.85 32 7.014 24.838 0 16.003 0zm0 29.13h-.005a13.16 13.16 0 0 1-6.703-1.834l-.481-.286-4.864 1.275 1.298-4.74-.313-.486a13.121 13.121 0 0 1-2.013-7.062c.002-7.262 5.91-13.169 13.18-13.169 3.52 0 6.829 1.371 9.317 3.86a13.075 13.075 0 0 1 3.856 9.32c-.003 7.263-5.91 13.122-13.272 13.122zm7.225-9.819c-.396-.198-2.342-1.155-2.706-1.287-.363-.132-.627-.198-.89.198-.265.396-1.022 1.287-1.253 1.551-.231.264-.462.297-.858.099-.396-.198-1.672-.616-3.184-1.964-1.177-1.05-1.972-2.347-2.203-2.743-.231-.396-.025-.61.173-.808.178-.177.396-.462.594-.693.198-.231.264-.396.396-.66.132-.264.066-.495-.033-.693-.099-.198-.89-2.146-1.22-2.939-.321-.772-.648-.667-.89-.68-.231-.012-.495-.014-.759-.014-.264 0-.693.099-1.056.495-.363.396-1.386 1.353-1.386 3.301 0 1.948 1.419 3.829 1.617 4.093.198.264 2.792 4.262 6.766 5.977.946.408 1.683.652 2.258.835.948.302 1.811.259 2.493.157.761-.113 2.342-.957 2.673-1.881.33-.924.33-1.716.231-1.881-.099-.165-.363-.264-.759-.462z"/>
+  </svg>
+</a>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="" />
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="videoModal" onclick="closeVideoModal(event)">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeVideoModal()">✕ Fechar</button>
+    <video id="modalVideo" controls></video>
+  </div>
+</div>
+
+<script>
+  // ─── FILTRO DE PORTFÓLIO ───────────────────────────────────
+  function filterPortfolio(filter, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const items = document.querySelectorAll('#portfolioGrid .portfolio-item');
+    let visible = 0;
+
+    items.forEach(el => {
+      const type = el.dataset.type;
+      const cat  = el.dataset.cat;
+      const show = filter === 'todos' || type === filter || cat === filter;
+      el.style.display = show ? 'block' : 'none';
+      if (show) visible++;
+    });
+
+    document.getElementById('portfolioEmpty').style.display = visible === 0 ? 'flex' : 'none';
+  }
+
+  // ─── LIGHTBOX (fotos) ─────────────────────────────────────
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  // ─── MODAL DE VÍDEO ───────────────────────────────────────
+  function closeVideoModal(e) {
+    const modal = document.getElementById('videoModal');
+    if (!e || e.target === modal || e.currentTarget === modal) {
+      modal.classList.remove('open');
+      document.getElementById('modalVideo').pause();
+    }
+  }
+
+  // ─── CLIQUE NOS ITENS DO PORTFÓLIO ────────────────────────
+  document.querySelectorAll('#portfolioGrid .portfolio-item').forEach(el => {
+    if (el.querySelector('iframe')) return; // Reels do Instagram cuidam do próprio clique
+    el.addEventListener('click', () => {
+      const type = el.dataset.type;
+      if (type === 'video') {
+        const src = el.querySelector('video').src;
+        const mv = document.getElementById('modalVideo');
+        mv.src = src;
+        document.getElementById('videoModal').classList.add('open');
+        mv.play();
+      } else {
+        const src = el.querySelector('img').src;
+        document.getElementById('lightboxImg').src = src;
+        document.getElementById('lightbox').classList.add('open');
+      }
+    });
+  });
+
+  // Mostrar/esconder empty state inicial
+  const hasItems = document.querySelectorAll('#portfolioGrid .portfolio-item').length > 0;
+  document.getElementById('portfolioEmpty').style.display = hasItems ? 'none' : 'flex';
+
+  // ─── SCROLL ANIMATIONS ────────────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.exp-item, .serv-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  // ─── TECLADO ──────────────────────────────────────────────
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeLightbox();
+      closeVideoModal({ target: document.getElementById('videoModal') });
+    }
+  });
+</script>
+</body>
+</html>

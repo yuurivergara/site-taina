@@ -1,2 +1,8 @@
 .vercel
 .env*.local
+
+# Mídias originais pesadas na raiz — as versões otimizadas ficam em /portfolio
+/1874231A-6F8B-4D18-843A-80F379F8CAC4.MP4
+/IMG_2254.MP4
+/IMG_2269.PNG
+/IMG_5743.MOV

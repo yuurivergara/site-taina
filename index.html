@@ -592,9 +592,42 @@
     font-weight: 700;
   }
 
+  .portfolio-group { margin-top: 3rem; }
+  .portfolio-group:first-of-type { margin-top: 2.5rem; }
+
+  .portfolio-group-label {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .portfolio-group-label span.gl-count {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    text-transform: none;
+  }
+
+  .portfolio-group-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.07);
+  }
+
   .portfolio-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-auto-rows: 470px;
+    grid-auto-flow: dense;
     gap: 1rem;
   }
 
@@ -604,29 +637,79 @@
     overflow: hidden;
     background: var(--gray2);
     border: 1px solid rgba(255,255,255,0.06);
-    aspect-ratio: 16/9;
+    height: 100%;
     cursor: pointer;
-    transition: transform 0.3s, border-color 0.3s;
+    transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), border-color 0.35s, box-shadow 0.35s;
   }
 
-  .portfolio-item:hover { transform: scale(1.02); border-color: rgba(200,255,0,0.3); }
+  .portfolio-item:hover {
+    transform: translateY(-4px);
+    border-color: rgba(200,255,0,0.35);
+    box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+  }
 
   .portfolio-item video,
   .portfolio-item img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
   }
+
+  /* DESTAQUE — card realçado com borda accent */
+  .portfolio-featured {
+    border-color: rgba(200,255,0,0.4);
+    box-shadow: 0 0 0 1px rgba(200,255,0,0.15), 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .portfolio-featured .portfolio-item-overlay {
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 55%);
+    opacity: 1;
+    align-items: flex-end;
+  }
+
+  .portfolio-featured .reel-badge {
+    background: var(--accent);
+    color: var(--black);
+    border-color: var(--accent);
+  }
+
+  /* PLAY BUTTON (vídeos nativos) */
+  .play-btn {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: rgba(200,255,0,0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 6;
+    pointer-events: none;
+    opacity: 0.85;
+    transition: opacity 0.3s, transform 0.3s;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+
+  .play-btn::after {
+    content: '';
+    width: 0; height: 0;
+    border-left: 18px solid var(--black);
+    border-top: 11px solid transparent;
+    border-bottom: 11px solid transparent;
+    margin-left: 4px;
+  }
+
+  .portfolio-item:hover .play-btn { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
   /* Instagram Reel item */
   .portfolio-item-reel {
-    aspect-ratio: auto;
-    height: 640px;
     cursor: default;
     background: #000;
   }
 
-  .portfolio-item-reel:hover { transform: none; border-color: rgba(200,255,0,0.3); }
+  .portfolio-item-reel:hover { transform: translateY(-4px); border-color: rgba(200,255,0,0.35); }
 
   .portfolio-item-reel iframe {
     width: 100%;
@@ -1386,109 +1469,119 @@
   </div>
 
   <!--
-  ═══════════════════════════════════════════════════════════════
-  📁 COMO ADICIONAR CONTEÚDO AO PORTFÓLIO
-  ═══════════════════════════════════════════════════════════════
-
-  1. Coloque os arquivos (imagens/vídeos) na pasta do projeto na Vercel.
-     Exemplo de estrutura:
-       /portfolio/video1.mp4
-       /portfolio/foto1.jpg
-       /portfolio/reels-cprmoto.mp4
-
-  2. Copie um dos blocos abaixo e edite:
-     - src="..."   → caminho do arquivo
-     - data-label  → nome que aparece no hover
-     - data-type   → "video" ou "foto"
-     - data-cat    → categoria: "video", "foto", "social" ou "institucional"
-
-  3. Salve e faça o deploy. Pronto!
-  ═══════════════════════════════════════════════════════════════
+  ───────────────────────────────────────────────────────────────
+  COMO ADICIONAR CONTEÚDO
+  1. Coloque o arquivo em /portfolio/  (vídeo .mp4 vertical + um poster .jpg)
+  2. Duplique um card abaixo e ajuste src/poster, data-type e data-cat
+     data-type: "video" ou "foto"  ·  data-cat: "social", "foto" ou "institucional"
+  ───────────────────────────────────────────────────────────────
   -->
 
-  <div class="portfolio-grid" id="portfolioGrid">
+  <div class="portfolio-groups" id="portfolioGroups">
 
-    <!-- ──────────────────────────────────────────────── -->
-    <!-- EXEMPLO VÍDEO — duplique este bloco para vídeos -->
-    <!-- ──────────────────────────────────────────────── -->
-    <!--
-    <div class="portfolio-item" data-type="video" data-cat="social">
-      <video src="portfolio/meu-video.mp4" muted playsinline preload="metadata"></video>
-      <div class="portfolio-item-overlay">
-        <div>
-          <div class="portfolio-item-type">▶ Vídeo</div>
-          <div class="portfolio-item-label">Nome do vídeo</div>
+    <!-- ═══════════ PRODUÇÕES ═══════════ -->
+    <div class="portfolio-group">
+      <div class="portfolio-group-label">Produções <span class="gl-count">selecionadas</span></div>
+      <div class="portfolio-grid">
+
+        <!-- DESTAQUE — showreel -->
+        <div class="portfolio-item portfolio-featured" data-type="video" data-cat="institucional">
+          <span class="reel-badge">★ Destaque</span>
+          <video src="portfolio/showreel.mp4" poster="portfolio/showreel.jpg" muted playsinline preload="none"></video>
+          <div class="play-btn"></div>
+          <div class="portfolio-item-overlay"><div>
+            <div class="portfolio-item-type">▶ Showreel</div>
+            <div class="portfolio-item-label">Showreel · Produção Audiovisual</div>
+          </div></div>
         </div>
+
+        <div class="portfolio-item" data-type="video" data-cat="social">
+          <span class="reel-badge">▶ Vídeo</span>
+          <video src="portfolio/producao-01.mp4" poster="portfolio/producao-01.jpg" muted playsinline preload="none"></video>
+          <div class="play-btn"></div>
+          <div class="portfolio-item-overlay"><div>
+            <div class="portfolio-item-type">▶ Vídeo</div>
+            <div class="portfolio-item-label">Casamento · Cobertura de Evento</div>
+          </div></div>
+        </div>
+
+        <div class="portfolio-item" data-type="video" data-cat="social">
+          <span class="reel-badge">▶ Vídeo</span>
+          <video src="portfolio/producao-02.mp4" poster="portfolio/producao-02.jpg" muted playsinline preload="none"></video>
+          <div class="play-btn"></div>
+          <div class="portfolio-item-overlay"><div>
+            <div class="portfolio-item-type">▶ Vídeo</div>
+            <div class="portfolio-item-label">Bastidores · Estúdio</div>
+          </div></div>
+        </div>
+
+        <div class="portfolio-item" data-type="foto" data-cat="foto">
+          <span class="reel-badge">📷 Foto</span>
+          <img src="portfolio/foto-01.jpg" alt="Captação fotográfica — Taina Sychocki" loading="lazy" />
+          <div class="portfolio-item-overlay"><div>
+            <div class="portfolio-item-type">📷 Foto</div>
+            <div class="portfolio-item-label">Bastidores · Captação</div>
+          </div></div>
+        </div>
+
       </div>
     </div>
-    -->
 
-    <!-- ──────────────────────────────────────────────── -->
-    <!-- EXEMPLO FOTO — duplique este bloco para fotos   -->
-    <!-- ──────────────────────────────────────────────── -->
-    <!--
-    <div class="portfolio-item" data-type="foto" data-cat="institucional">
-      <img src="portfolio/minha-foto.jpg" alt="Descrição da foto" loading="lazy" />
-      <div class="portfolio-item-overlay">
-        <div>
-          <div class="portfolio-item-type">📷 Foto</div>
-          <div class="portfolio-item-label">Nome da foto</div>
+    <!-- ═══════════ REELS DO INSTAGRAM ═══════════ -->
+    <div class="portfolio-group">
+      <div class="portfolio-group-label">Reels no Instagram</div>
+      <div class="portfolio-grid">
+
+        <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
+          <span class="reel-badge">▶ Reel</span>
+          <iframe src="https://www.instagram.com/reel/DIHM1k7uVD9/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
         </div>
+
+        <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
+          <span class="reel-badge">▶ Reel</span>
+          <iframe src="https://www.instagram.com/reel/DIbv5ZeOiUx/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+        </div>
+
+        <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
+          <span class="reel-badge">▶ Reel</span>
+          <iframe src="https://www.instagram.com/reel/DHSJa55uO4n/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+        </div>
+
+        <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
+          <span class="reel-badge">▶ Reel</span>
+          <iframe src="https://www.instagram.com/reel/DFX2LMAOJgD/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+        </div>
+
+        <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
+          <span class="reel-badge">▶ Reel</span>
+          <iframe src="https://www.instagram.com/reel/DCIpPyRuFsP/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+        </div>
+
+        <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
+          <span class="reel-badge">▶ Reel</span>
+          <iframe src="https://www.instagram.com/reel/C6cYJxkRe5c/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+        </div>
+
+        <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
+          <span class="reel-badge">▶ Reel</span>
+          <iframe src="https://www.instagram.com/reel/DNoJkM3gaMY/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+        </div>
+
+        <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
+          <span class="reel-badge">▶ Reel</span>
+          <iframe src="https://www.instagram.com/reel/DCK5lvlxOdL/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+        </div>
+
       </div>
     </div>
-    -->
 
-    <!-- ══════════════════════════════════════════ -->
-    <!--           REELS DO INSTAGRAM               -->
-    <!-- ══════════════════════════════════════════ -->
+  </div>
 
-    <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
-      <span class="reel-badge">▶ Reel</span>
-      <iframe src="https://www.instagram.com/reel/DIHM1k7uVD9/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
-    </div>
-
-    <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
-      <span class="reel-badge">▶ Reel</span>
-      <iframe src="https://www.instagram.com/reel/DIbv5ZeOiUx/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
-    </div>
-
-    <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
-      <span class="reel-badge">▶ Reel</span>
-      <iframe src="https://www.instagram.com/reel/DHSJa55uO4n/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
-    </div>
-
-    <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
-      <span class="reel-badge">▶ Reel</span>
-      <iframe src="https://www.instagram.com/reel/DFX2LMAOJgD/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
-    </div>
-
-    <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
-      <span class="reel-badge">▶ Reel</span>
-      <iframe src="https://www.instagram.com/reel/DCIpPyRuFsP/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
-    </div>
-
-    <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
-      <span class="reel-badge">▶ Reel</span>
-      <iframe src="https://www.instagram.com/reel/C6cYJxkRe5c/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
-    </div>
-
-    <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
-      <span class="reel-badge">▶ Reel</span>
-      <iframe src="https://www.instagram.com/reel/DNoJkM3gaMY/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
-    </div>
-
-    <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
-      <span class="reel-badge">▶ Reel</span>
-      <iframe src="https://www.instagram.com/reel/DCK5lvlxOdL/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
-    </div>
-
-    <!-- PORTFÓLIO VAZIO — aparece quando não há itens -->
-    <div class="portfolio-empty" id="portfolioEmpty" style="display:none">
-      <div class="empty-icon">🎬</div>
-      <p class="empty-title">Em breve</p>
-      <p class="empty-sub">Conteúdos sendo adicionados</p>
-    </div>
-
+  <!-- PORTFÓLIO VAZIO — aparece quando o filtro não tem itens -->
+  <div class="portfolio-empty" id="portfolioEmpty" style="display:none">
+    <div class="empty-icon">🎬</div>
+    <p class="empty-title">Nenhum item nesta categoria</p>
+    <p class="empty-sub">Selecione outra aba acima</p>
   </div>
 </section>
 
@@ -1611,15 +1704,22 @@
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
 
-    const items = document.querySelectorAll('#portfolioGrid .portfolio-item');
+    const items = document.querySelectorAll('.portfolio-grid .portfolio-item');
     let visible = 0;
 
     items.forEach(el => {
       const type = el.dataset.type;
       const cat  = el.dataset.cat;
       const show = filter === 'todos' || type === filter || cat === filter;
-      el.style.display = show ? 'block' : 'none';
+      el.style.display = show ? '' : 'none';
       if (show) visible++;
+    });
+
+    // Esconde grupos (e seus títulos) que ficaram sem itens visíveis
+    document.querySelectorAll('.portfolio-group').forEach(group => {
+      const hasVisible = [...group.querySelectorAll('.portfolio-item')]
+        .some(el => el.style.display !== 'none');
+      group.style.display = hasVisible ? '' : 'none';
     });
 
     document.getElementById('portfolioEmpty').style.display = visible === 0 ? 'flex' : 'none';
@@ -1640,7 +1740,7 @@
   }
 
   // ─── CLIQUE NOS ITENS DO PORTFÓLIO ────────────────────────
-  document.querySelectorAll('#portfolioGrid .portfolio-item').forEach(el => {
+  document.querySelectorAll('.portfolio-grid .portfolio-item').forEach(el => {
     if (el.querySelector('iframe')) return; // Reels do Instagram cuidam do próprio clique
     el.addEventListener('click', () => {
       const type = el.dataset.type;
@@ -1659,7 +1759,7 @@
   });
 
   // Mostrar/esconder empty state inicial
-  const hasItems = document.querySelectorAll('#portfolioGrid .portfolio-item').length > 0;
+  const hasItems = document.querySelectorAll('.portfolio-grid .portfolio-item').length > 0;
   document.getElementById('portfolioEmpty').style.display = hasItems ? 'none' : 'flex';
 
   // ─── SCROLL ANIMATIONS ────────────────────────────────────

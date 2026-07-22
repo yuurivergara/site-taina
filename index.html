@@ -3,1796 +3,1434 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Taina Sychocki — Editor de Vídeo & Produção Audiovisual</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<title>Taina Sychocki — Edição de vídeo e foto · Balneário Camboriú</title>
+<meta name="description" content="Cobertura de eventos, reels para marcas e ensaios em preto e branco. Edição de vídeo e tratamento de foto em Balneário Camboriú, SC.">
+<meta property="og:title" content="Taina Sychocki — Edição de vídeo e foto">
+<meta property="og:description" content="Cobertura de eventos, reels para marcas e ensaios em preto e branco. Balneário Camboriú, SC.">
+<meta property="og:image" content="portfolio/casamento.jpg">
+<meta name="theme-color" content="#0F1315">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --black: #0a0a0a;
-    --white: #f5f2ed;
-    --cream: #e8e3da;
-    --accent: #c8ff00;
-    --accent2: #ff3c5f;
-    --gray: #2a2a2a;
-    --gray2: #1a1a1a;
-    --text-muted: #888;
-    --font-display: 'Syne', sans-serif;
-    --font-body: 'DM Sans', sans-serif;
+    /* Papel de galeria, tinta e uma única luz de laboratório */
+    --paper:     #F1F0EC;
+    --paper-2:   #E5E3DD;
+    --ink:       #131211;
+    --ink-2:     #3E3B36;
+    --muted:     #7B776F;
+    --rule:      rgba(19,18,17,0.13);
+    --safelight: #DE3B1F;
+    --screen:    #0F1315;
+    --on-screen: #E9E7E1;
+
+    --display: 'Familjen Grotesk', system-ui, sans-serif;
+    --body:    'Newsreader', Georgia, serif;
+    --mono:    'JetBrains Mono', ui-monospace, monospace;
+
+    --pad: clamp(1.25rem, 5vw, 5rem);
+    --max: 1240px;
   }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
   body {
-    background: var(--black);
-    color: var(--white);
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.6;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* NAV */
-  nav {
+  a { color: inherit; }
+  img, video { display: block; max-width: 100%; }
+
+  :focus-visible {
+    outline: 2px solid var(--safelight);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ── Tipos utilitários ─────────────────────────────── */
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ═══ NAV ═══════════════════════════════════════════ */
+  .nav {
     position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
+    inset: 0 0 auto 0;
+    z-index: 90;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 1.25rem 3rem;
-    background: rgba(10,10,10,0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255,255,255,0.05);
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem var(--pad);
+    color: var(--on-screen);
+    transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    border-bottom: 1px solid transparent;
   }
 
-  .nav-logo {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.1rem;
-    letter-spacing: -0.02em;
-    color: var(--accent);
+  .nav.is-docked {
+    background: rgba(241,240,236,0.92);
+    backdrop-filter: blur(10px);
+    color: var(--ink);
+    border-bottom-color: var(--rule);
   }
 
-  .nav-links {
+  .nav-mark {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
     display: flex;
-    gap: 2.5rem;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .nav-mark i {
+    font-style: normal;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
     list-style: none;
   }
 
-  .nav-links a {
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
+  .nav-list a {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    transition: color 0.2s;
+    text-decoration: none;
+    opacity: 0.72;
+    transition: opacity 0.2s;
   }
 
-  .nav-links a:hover { color: var(--white); }
+  .nav-list a:hover { opacity: 1; }
 
-  .nav-cta {
-    background: var(--accent);
-    color: var(--black) !important;
-    padding: 0.5rem 1.2rem;
-    border-radius: 100px;
-    font-weight: 700 !important;
-    transition: transform 0.2s, background 0.2s !important;
+  .nav-list .nav-hire {
+    opacity: 1;
+    color: var(--safelight);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
   }
 
-  .nav-cta:hover { transform: scale(1.04); background: #d4ff1a !important; }
+  .nav-hire::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--safelight);
+    border-radius: 50%;
+  }
 
-  /* HERO */
-  #hero {
-    min-height: 100vh;
+  /* ═══ HERO — sala de projeção ═══════════════════════ */
+  .hero {
+    position: relative;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding: 0 3rem 5rem;
-    position: relative;
+    background: var(--screen);
+    color: var(--on-screen);
     overflow: hidden;
   }
 
-  .hero-bg {
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.62;
+  }
+
+  .hero-veil {
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(200,255,0,0.06) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 60% at 20% 60%, rgba(255,60,95,0.05) 0%, transparent 70%);
-    z-index: 0;
+      linear-gradient(to top, rgba(15,19,21,0.96) 8%, rgba(15,19,21,0.45) 45%, rgba(15,19,21,0.7) 100%);
   }
 
-  .hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: rgba(200,255,0,0.1);
-    border: 1px solid rgba(200,255,0,0.3);
-    color: var(--accent);
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.4rem 1rem;
-    border-radius: 100px;
-    margin-bottom: 2rem;
-    width: fit-content;
+  .hero-inner {
     position: relative;
-    z-index: 1;
-    animation: fadeUp 0.8s ease both;
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 8rem var(--pad) 1.5rem;
   }
 
-  .hero-tag-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
-  .hero-name {
-    font-family: var(--font-display);
-    font-size: clamp(3.5rem, 9vw, 8rem);
-    font-weight: 800;
-    line-height: 0.92;
-    letter-spacing: -0.04em;
-    position: relative;
-    z-index: 1;
-    animation: fadeUp 0.9s 0.1s ease both;
-  }
-
-  .hero-name span {
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(255,255,255,0.3);
-  }
-
-  .hero-bottom {
+  .hero-eyebrow {
+    color: rgba(233,231,225,0.65);
+    margin-bottom: 1.75rem;
     display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-top: 3rem;
-    position: relative;
-    z-index: 1;
-    animation: fadeUp 1s 0.3s ease both;
+    align-items: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
   }
 
-  .hero-desc {
-    max-width: 400px;
-    color: var(--text-muted);
-    font-size: 1.05rem;
-    line-height: 1.7;
+  .hero-eyebrow s {
+    text-decoration: none;
+    color: var(--safelight);
+  }
+
+  .hero-title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(3rem, 12vw, 9.5rem);
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+  }
+
+  .hero-title span {
+    display: block;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(233,231,225,0.55);
+  }
+
+  .hero-lede {
+    max-width: 32ch;
+    margin-top: 1.75rem;
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    line-height: 1.5;
+    color: rgba(233,231,225,0.82);
     font-weight: 300;
   }
 
-  .hero-desc strong { color: var(--white); font-weight: 500; }
+  .hero-lede em { font-style: italic; color: #fff; }
 
-  .hero-stats {
-    display: flex;
-    gap: 3rem;
-    text-align: right;
+  /* Transporte — barra de tempo real do vídeo */
+  .transport {
+    position: relative;
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 1.25rem var(--pad) 1.75rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 0.9rem 1.1rem;
+    border-top: 1px solid rgba(233,231,225,0.16);
   }
 
-  .hero-stat-num {
-    font-family: var(--font-display);
-    font-size: 2.2rem;
-    font-weight: 800;
-    color: var(--accent);
-    display: block;
-    line-height: 1;
-  }
-
-  .hero-stat-label {
+  .tc {
+    font-family: var(--mono);
     font-size: 0.78rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-
-  .scroll-hint {
-    position: absolute;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--text-muted);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    z-index: 1;
-    animation: fadeIn 1.5s 1s ease both;
-  }
-
-  .scroll-line {
-    width: 1px;
-    height: 40px;
-    background: linear-gradient(to bottom, var(--text-muted), transparent);
-    animation: scrollDown 1.5s infinite;
-  }
-
-  @keyframes scrollDown {
-    0% { transform: scaleY(0); transform-origin: top; }
-    50% { transform: scaleY(1); transform-origin: top; }
-    51% { transform-origin: bottom; }
-    100% { transform: scaleY(0); transform-origin: bottom; }
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  /* MARQUEE */
-  .marquee-section {
-    border-top: 1px solid rgba(255,255,255,0.06);
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-    padding: 1.2rem 0;
-    overflow: hidden;
-    background: var(--gray2);
-  }
-
-  .marquee-track {
-    display: flex;
-    gap: 3rem;
-    animation: marquee 20s linear infinite;
-    width: max-content;
-  }
-
-  .marquee-item {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: rgba(233,231,225,0.75);
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    font-family: var(--font-display);
-    font-size: 0.85rem;
-    font-weight: 700;
+  }
+
+  .tc b { color: var(--on-screen); font-weight: 500; }
+
+  .scrub {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 22px;
+    background: transparent;
+    cursor: pointer;
+    --progress: 0%;
+  }
+
+  .scrub::-webkit-slider-runnable-track {
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--safelight) var(--progress), rgba(233,231,225,0.22) var(--progress));
+  }
+
+  .scrub::-moz-range-track {
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--safelight) var(--progress), rgba(233,231,225,0.22) var(--progress));
+  }
+
+  .scrub::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 3px;
+    height: 16px;
+    margin-top: -7px;
+    background: var(--safelight);
+    border: none;
+    border-radius: 0;
+    box-shadow: 0 0 0 4px rgba(222,59,31,0.18);
+  }
+
+  .scrub::-moz-range-thumb {
+    width: 3px;
+    height: 16px;
+    background: var(--safelight);
+    border: none;
+    border-radius: 0;
+    box-shadow: 0 0 0 4px rgba(222,59,31,0.18);
+  }
+
+  .transport-btn {
+    font-family: var(--mono);
+    font-size: 0.68rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--text-muted);
-  }
-
-  .marquee-dot {
-    width: 4px; height: 4px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  /* SOBRE */
-  #sobre {
-    padding: 8rem 3rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6rem;
-    align-items: center;
-    max-width: 1300px;
-    margin: 0 auto;
-  }
-
-  .section-label {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .section-label::before {
-    content: '';
-    display: block;
-    width: 24px;
-    height: 1px;
-    background: var(--accent);
-  }
-
-  .sobre-heading {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    margin-bottom: 2rem;
-  }
-
-  .sobre-heading em {
-    font-style: italic;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(255,255,255,0.5);
-    font-weight: 400;
-  }
-
-  .sobre-text {
-    color: var(--text-muted);
-    font-size: 1.05rem;
-    line-height: 1.8;
-    font-weight: 300;
-    margin-bottom: 1.2rem;
-  }
-
-  .sobre-text strong { color: var(--white); font-weight: 500; }
-
-  .skills-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 2rem;
-  }
-
-  .skill-tag {
-    padding: 0.4rem 1rem;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(233,231,225,0.8);
+    background: transparent;
+    border: 1px solid rgba(233,231,225,0.24);
     border-radius: 100px;
-    font-size: 0.82rem;
-    color: var(--white);
-    transition: all 0.2s;
-  }
-
-  .skill-tag:hover {
-    background: rgba(200,255,0,0.08);
-    border-color: rgba(200,255,0,0.3);
-    color: var(--accent);
-  }
-
-  .sobre-visual {
-    position: relative;
-  }
-
-  .sobre-card-main {
-    background: var(--gray2);
-    border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 20px;
-    overflow: hidden;
-    aspect-ratio: 4/5;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-
-  .sobre-photo-placeholder {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, #1a1a1a 0%, #111 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
+    padding: 0.4rem 0.9rem;
     cursor: pointer;
-    transition: background 0.3s;
-    position: relative;
-  }
-
-  .sobre-photo-placeholder input[type="file"] {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    cursor: pointer;
-    width: 100%;
-    height: 100%;
-  }
-
-  .sobre-photo-placeholder img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    position: absolute;
-    inset: 0;
-  }
-
-  .photo-icon {
-    width: 56px; height: 56px;
-    border: 2px dashed rgba(255,255,255,0.15);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    position: relative;
-    z-index: 1;
-  }
-
-  .photo-hint {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    text-align: center;
-    position: relative;
-    z-index: 1;
-  }
-
-  .sobre-badge {
-    position: absolute;
-    bottom: -1.5rem;
-    right: -1.5rem;
-    background: var(--accent);
-    color: var(--black);
-    border-radius: 16px;
-    padding: 1rem 1.5rem;
-    font-family: var(--font-display);
-  }
-
-  .sobre-badge-num {
-    font-size: 2rem;
-    font-weight: 800;
-    display: block;
-    line-height: 1;
-  }
-
-  .sobre-badge-text {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
-  /* EXPERIÊNCIA */
-  #experiencia {
-    padding: 8rem 3rem;
-    background: var(--gray2);
-  }
-
-  .exp-inner {
-    max-width: 1300px;
-    margin: 0 auto;
-  }
-
-  .section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 4rem;
-  }
-
-  .section-title {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-  }
-
-  .exp-grid {
-    display: grid;
-    gap: 1px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 16px;
-    overflow: hidden;
-  }
-
-  .exp-item {
-    background: var(--gray2);
-    padding: 2.5rem;
-    display: grid;
-    grid-template-columns: 180px 1fr auto;
-    gap: 2rem;
-    align-items: start;
-    transition: background 0.2s;
-  }
-
-  .exp-item:hover { background: rgba(255,255,255,0.02); }
-
-  .exp-period {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    line-height: 1.5;
-    padding-top: 0.2rem;
-  }
-
-  .exp-period strong {
-    display: block;
-    color: var(--white);
-    font-size: 0.88rem;
-    margin-bottom: 0.2rem;
-  }
-
-  .exp-title {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-bottom: 0.25rem;
-  }
-
-  .exp-company {
-    font-size: 0.88rem;
-    color: var(--accent);
-    margin-bottom: 1rem;
-    font-weight: 500;
-  }
-
-  .exp-bullets {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .exp-bullets li {
-    font-size: 0.88rem;
-    color: var(--text-muted);
-    display: flex;
-    gap: 0.6rem;
-    line-height: 1.5;
-  }
-
-  .exp-bullets li::before {
-    content: '—';
-    color: rgba(200,255,0,0.4);
-    flex-shrink: 0;
-  }
-
-  .exp-duration {
-    font-family: var(--font-display);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    padding-top: 0.2rem;
+    transition: border-color 0.2s, color 0.2s;
     white-space: nowrap;
   }
 
-  /* PORTFÓLIO */
-  #portfolio {
-    padding: 8rem 3rem;
-    max-width: 1300px;
-    margin: 0 auto;
-  }
+  .transport-btn:hover { color: var(--on-screen); border-color: rgba(233,231,225,0.55); }
 
-  .portfolio-tabs {
-    display: flex;
-    gap: 0.5rem;
-    margin-top: 3rem;
-    margin-bottom: 2.5rem;
-    flex-wrap: wrap;
-  }
-
-  .tab-btn {
-    padding: 0.5rem 1.25rem;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 100px;
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s;
-    font-family: var(--font-body);
-  }
-
-  .tab-btn:hover {
-    background: rgba(255,255,255,0.06);
-    color: var(--white);
-  }
-
-  .tab-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--black);
-    font-weight: 700;
-  }
-
-  .portfolio-group { margin-top: 3rem; }
-  .portfolio-group:first-of-type { margin-top: 2.5rem; }
-
-  .portfolio-group-label {
-    font-family: var(--font-display);
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 1.25rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .portfolio-group-label span.gl-count {
-    font-family: var(--font-body);
-    font-size: 0.72rem;
-    letter-spacing: 0.05em;
-    color: var(--accent);
-    text-transform: none;
-  }
-
-  .portfolio-group-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: rgba(255,255,255,0.07);
-  }
-
-  .portfolio-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    grid-auto-rows: 470px;
-    grid-auto-flow: dense;
-    gap: 1rem;
-  }
-
-  .portfolio-item {
-    position: relative;
-    border-radius: 16px;
-    overflow: hidden;
-    background: var(--gray2);
-    border: 1px solid rgba(255,255,255,0.06);
-    height: 100%;
-    cursor: pointer;
-    transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), border-color 0.35s, box-shadow 0.35s;
-  }
-
-  .portfolio-item:hover {
-    transform: translateY(-4px);
-    border-color: rgba(200,255,0,0.35);
-    box-shadow: 0 18px 50px rgba(0,0,0,0.45);
-  }
-
-  .portfolio-item video,
-  .portfolio-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* DESTAQUE — card realçado com borda accent */
-  .portfolio-featured {
-    border-color: rgba(200,255,0,0.4);
-    box-shadow: 0 0 0 1px rgba(200,255,0,0.15), 0 12px 40px rgba(0,0,0,0.4);
-  }
-
-  .portfolio-featured .portfolio-item-overlay {
-    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 55%);
-    opacity: 1;
-    align-items: flex-end;
-  }
-
-  .portfolio-featured .reel-badge {
-    background: var(--accent);
-    color: var(--black);
-    border-color: var(--accent);
-  }
-
-  /* PLAY BUTTON (vídeos nativos) */
-  .play-btn {
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%) scale(0.9);
-    width: 64px; height: 64px;
-    border-radius: 50%;
-    background: rgba(200,255,0,0.92);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 6;
-    pointer-events: none;
-    opacity: 0.85;
-    transition: opacity 0.3s, transform 0.3s;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
-  }
-
-  .play-btn::after {
-    content: '';
-    width: 0; height: 0;
-    border-left: 18px solid var(--black);
-    border-top: 11px solid transparent;
-    border-bottom: 11px solid transparent;
-    margin-left: 4px;
-  }
-
-  .portfolio-item:hover .play-btn { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-
-  /* Instagram Reel item */
-  .portfolio-item-reel {
-    cursor: default;
-    background: #000;
-  }
-
-  .portfolio-item-reel:hover { transform: translateY(-4px); border-color: rgba(200,255,0,0.35); }
-
-  .portfolio-item-reel iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-    background: #000;
-  }
-
-  .reel-badge {
-    position: absolute;
-    top: 0.6rem;
-    left: 0.6rem;
-    background: rgba(0,0,0,0.7);
-    backdrop-filter: blur(8px);
-    color: var(--accent);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.3rem 0.7rem;
-    border-radius: 100px;
-    border: 1px solid rgba(200,255,0,0.25);
-    z-index: 5;
-    pointer-events: none;
-  }
-
-  .portfolio-item-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
-    display: flex;
-    align-items: flex-end;
-    padding: 1.2rem;
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-
-  .portfolio-item:hover .portfolio-item-overlay { opacity: 1; }
-
-  .portfolio-item-label {
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--white);
-  }
-
-  .portfolio-item-type {
-    font-size: 0.72rem;
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-
-  .portfolio-empty {
+  .transport-slug {
     grid-column: 1 / -1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    padding: 5rem 2rem;
-    border: 1px dashed rgba(255,255,255,0.08);
-    border-radius: 16px;
-  }
-  .empty-icon { font-size: 2.5rem; opacity: 0.4; }
-  .empty-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--text-muted); }
-  .empty-sub { font-size: 0.82rem; color: rgba(255,255,255,0.25); }
-
-  .portfolio-upload-zone {
-    border: 2px dashed rgba(255,255,255,0.1);
-    border-radius: 16px;
-    aspect-ratio: 16/9;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    cursor: pointer;
-    transition: all 0.2s;
-    position: relative;
-    background: rgba(255,255,255,0.01);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(233,231,225,0.45);
   }
 
-  .portfolio-upload-zone:hover {
-    border-color: rgba(200,255,0,0.4);
-    background: rgba(200,255,0,0.03);
+  /* ═══ SEÇÕES ════════════════════════════════════════ */
+  .band {
+    padding: clamp(4.5rem, 9vw, 8rem) var(--pad);
   }
 
-  .portfolio-upload-zone input[type="file"] {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    cursor: pointer;
-    width: 100%;
-    height: 100%;
-  }
-
-  .upload-icon {
-    font-size: 2rem;
-  }
-
-  .upload-text {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    text-align: center;
-    line-height: 1.5;
-  }
-
-  .upload-subtext {
-    font-size: 0.75rem;
-    color: rgba(200,255,0,0.6);
-    font-weight: 500;
-  }
-
-  /* VIDEO MODAL */
-  .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.92);
-    z-index: 1000;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
-  }
-
-  .modal-overlay.open { display: flex; }
-
-  .modal-content {
-    max-width: 900px;
-    width: auto;
-    max-height: 90vh;
-    position: relative;
-    display: flex;
-    justify-content: center;
-  }
-
-  .modal-close {
-    position: absolute;
-    top: -3rem;
-    right: 0;
-    background: none;
-    border: none;
-    color: var(--white);
-    font-size: 1.5rem;
-    cursor: pointer;
-    padding: 0.5rem;
-    opacity: 0.6;
-    transition: opacity 0.2s;
-  }
-
-  .modal-close:hover { opacity: 1; }
-
-  .modal-content video {
-    max-width: 100%;
-    max-height: 88vh;
-    width: auto;
-    height: auto;
-    border-radius: 12px;
-    display: block;
-  }
-
-  /* SERVIÇOS */
-  #servicos {
-    padding: 8rem 3rem;
-    background: var(--gray2);
-  }
-
-  .serv-inner {
-    max-width: 1300px;
+  .band-inner {
+    max-width: var(--max);
     margin: 0 auto;
   }
 
-  .serv-grid {
+  .band-dark {
+    background: var(--screen);
+    color: var(--on-screen);
+  }
+
+  .head {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin-top: 3.5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem 3rem;
+    align-items: end;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 2.5rem;
   }
 
-  .serv-card {
-    background: var(--black);
-    border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 20px;
-    padding: 2.5rem;
-    transition: all 0.3s;
-    position: relative;
-    overflow: hidden;
+  .band-dark .head { border-bottom-color: rgba(233,231,225,0.16); }
+
+  .head h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2rem, 5.5vw, 3.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-top: 0.75rem;
   }
 
-  .serv-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s;
+  .head p {
+    color: var(--ink-2);
+    font-size: 1.05rem;
+    max-width: 40ch;
   }
 
-  .serv-card:hover::before { transform: scaleX(1); }
-  .serv-card:hover { border-color: rgba(200,255,0,0.1); }
+  .band-dark .head p { color: rgba(233,231,225,0.7); }
 
-  .serv-icon {
-    font-size: 2.5rem;
-    margin-bottom: 1.5rem;
-    display: block;
-  }
-
-  .serv-title {
-    font-family: var(--font-display);
-    font-size: 1.3rem;
-    font-weight: 800;
-    margin-bottom: 0.75rem;
-    letter-spacing: -0.02em;
-  }
-
-  .serv-desc {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    line-height: 1.7;
-  }
-
-  .serv-tools {
+  /* ═══ TRABALHO — parede da galeria ══════════════════ */
+  .filters {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
-    margin-top: 1.5rem;
+    margin-bottom: 2.25rem;
   }
 
-  .serv-tool {
-    padding: 0.25rem 0.7rem;
-    background: rgba(200,255,0,0.07);
-    border: 1px solid rgba(200,255,0,0.15);
-    border-radius: 100px;
-    font-size: 0.75rem;
-    color: var(--accent);
-    font-weight: 600;
-    letter-spacing: 0.05em;
-  }
-
-  /* CONTATO */
-  #contato {
-    padding: 8rem 3rem;
-    max-width: 1300px;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .contato-heading {
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 7vw, 6rem);
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-    margin-bottom: 1.5rem;
-  }
-
-  .contato-heading span {
-    color: var(--accent);
-  }
-
-  .contato-sub {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    margin-bottom: 3rem;
-    font-weight: 300;
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .contato-actions {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-bottom: 4rem;
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: var(--accent);
-    color: var(--black);
-    padding: 1rem 2.5rem;
-    border-radius: 100px;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1rem;
-    text-decoration: none;
-    transition: transform 0.2s, box-shadow 0.2s;
-    border: none;
-    cursor: pointer;
-  }
-
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 40px rgba(200,255,0,0.25);
-  }
-
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: transparent;
-    color: var(--white);
-    padding: 1rem 2.5rem;
-    border-radius: 100px;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1rem;
-    text-decoration: none;
-    transition: all 0.2s;
-    border: 1px solid rgba(255,255,255,0.15);
-    cursor: pointer;
-  }
-
-  .btn-secondary:hover {
-    background: rgba(255,255,255,0.05);
-    border-color: rgba(255,255,255,0.3);
-  }
-
-  .contato-links {
-    display: flex;
-    justify-content: center;
-    gap: 2.5rem;
-    flex-wrap: wrap;
-  }
-
-  .contato-link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.35rem;
-    text-decoration: none;
-    transition: transform 0.2s;
-  }
-
-  .contato-link:hover { transform: translateY(-3px); }
-
-  .contato-link-label {
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
+  .filter {
+    font-family: var(--mono);
+    font-size: 0.7rem;
     letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 100px;
+    padding: 0.45rem 0.95rem;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
   }
 
-  .contato-link-value {
-    font-size: 0.95rem;
-    color: var(--white);
+  .filter:hover { color: var(--ink); border-color: rgba(19,18,17,0.35); }
+
+  .filter[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .wall {
+    columns: 3;
+    column-gap: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  .frame {
+    break-inside: avoid;
+    margin: 0 0 clamp(1.75rem, 3.5vw, 2.75rem);
+    display: block;
+  }
+
+  .frame[hidden] { display: none; }
+
+  .frame-media {
+    position: relative;
+    overflow: hidden;
+    background: var(--paper-2);
+    aspect-ratio: 9 / 16;
+    cursor: pointer;
+    transition: box-shadow 0.35s ease;
+  }
+
+  .frame-media[data-ratio="wide"]  { aspect-ratio: 16 / 9; }
+  .frame-media[data-ratio="tall"]  { aspect-ratio: 4 / 5; }
+  .frame-media[data-ratio="square"]{ aspect-ratio: 1 / 1; }
+
+  /* Reel: a caixa acompanha a área de vídeo do embed e corta a moldura do Instagram */
+  .frame-media[data-ratio="reel"] { aspect-ratio: 100 / 122; cursor: default; background: #000; }
+
+  .frame-media[data-ratio="reel"] > iframe {
+    top: -54px;
+    height: calc(100% + 320px);
+  }
+
+  .frame-media > video,
+  .frame-media > img,
+  .frame-media > iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+  }
+
+  .frame-media:hover { box-shadow: 0 14px 34px rgba(19,18,17,0.18); }
+
+  .cue {
+    position: absolute;
+    left: 0.55rem;
+    bottom: 0.55rem;
+    z-index: 2;
+    font-family: var(--mono);
+    font-size: 0.62rem;
     font-weight: 500;
+    letter-spacing: 0.1em;
+    color: #fff;
+    background: rgba(15,19,21,0.72);
+    backdrop-filter: blur(6px);
+    padding: 0.22rem 0.5rem;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
   }
 
-  /* FOOTER */
-  footer {
-    border-top: 1px solid rgba(255,255,255,0.06);
-    padding: 2rem 3rem;
+  .cue-pick { background: var(--safelight); }
+
+  /* Etiqueta de parede */
+  .label {
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--rule);
+    margin-top: 0.8rem;
+  }
+
+  .label-title {
+    display: block;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.98rem;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+
+  .label-meta {
+    display: block;
+    margin-top: 0.28rem;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .wall-empty {
+    padding: 4rem 0;
+    text-align: center;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ═══ SOBRE ═════════════════════════════════════════ */
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .about-figure { margin: 0; }
+
+  .about-figure img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 30%;
+    filter: grayscale(1) contrast(1.05);
+  }
+
+  .about-body p {
+    margin-bottom: 1.25rem;
+    color: var(--ink-2);
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    line-height: 1.7;
+  }
+
+  .about-body p:first-child {
+    color: var(--ink);
+    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+    line-height: 1.4;
+    font-weight: 400;
+  }
+
+  .about-body em { font-style: italic; color: var(--ink); }
+
+  .quiet-note {
+    margin-top: 2rem;
+    padding-left: 1.1rem;
+    border-left: 2px solid var(--safelight);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.75;
+    letter-spacing: 0.02em;
+    color: var(--ink-2);
+    text-transform: none;
+  }
+
+  /* ═══ FERRAMENTAS ═══════════════════════════════════ */
+  .kits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .kit-name {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(233,231,225,0.5);
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid rgba(233,231,225,0.16);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .kit-name b {
+    font-weight: 500;
+    color: var(--safelight);
+  }
+
+  .kit-list { list-style: none; }
+
+  .kit-list li {
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid rgba(233,231,225,0.09);
+  }
+
+  .kit-tool {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+
+  .kit-for {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(233,231,225,0.45);
+    text-align: right;
+  }
+
+  /* ═══ PERCURSO ══════════════════════════════════════ */
+  .track { list-style: none; }
+
+  .track > li {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 1rem 3rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .track > li:last-child { border-bottom: 1px solid var(--rule); }
+
+  .track-when {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .track-when b { display: block; color: var(--ink); font-weight: 500; }
+
+  .track-role {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+    letter-spacing: -0.025em;
+  }
+
+  .track-where {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--safelight);
+    margin: 0.35rem 0 0.8rem;
+  }
+
+  .track-what {
+    color: var(--ink-2);
+    max-width: 62ch;
+  }
+
+  /* ═══ CONTATO ═══════════════════════════════════════ */
+  .hire { text-align: left; }
+
+  .hire h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 10vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .hire h2 em {
+    font-style: normal;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--ink);
+    display: block;
+  }
+
+  .hire p {
+    max-width: 46ch;
+    color: var(--ink-2);
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    margin-bottom: 2.5rem;
+  }
+
+  .hire-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .btn {
+    display: inline-flex;
     align-items: center;
+    gap: 0.55rem;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 1rem 1.6rem;
+    border: 1px solid var(--ink);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
   }
 
-  .footer-logo {
-    font-family: var(--font-display);
-    font-weight: 800;
-    color: var(--accent);
+  .btn-solid {
+    background: var(--safelight);
+    border-color: var(--safelight);
+    color: #fff;
   }
 
-  .footer-copy {
-    font-size: 0.82rem;
-    color: var(--text-muted);
+  .btn-solid:hover { background: var(--ink); border-color: var(--ink); }
+
+  .btn-line:hover { background: var(--ink); color: var(--paper); }
+
+  .card-lines {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
   }
 
-  /* LIGHTBOX */
-  .lightbox {
+  .card-lines a {
+    background: var(--paper);
+    padding: 1.4rem;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .card-lines a:hover { background: var(--paper-2); }
+
+  .card-lines .eyebrow { display: block; margin-bottom: 0.4rem; }
+
+  .card-lines span:last-child {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  /* ═══ RODAPÉ ════════════════════════════════════════ */
+  .foot {
+    background: var(--screen);
+    color: rgba(233,231,225,0.55);
+    padding: 2.5rem var(--pad);
+  }
+
+  .foot-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .foot-inner b { color: var(--on-screen); font-weight: 500; }
+
+  /* ═══ WHATSAPP ══════════════════════════════════════ */
+  .wa {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 80;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    padding: 0.75rem 1.1rem;
+    border-radius: 100px;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    box-shadow: 0 10px 30px rgba(19,18,17,0.28);
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .wa:hover { background: var(--safelight); transform: translateY(-2px); }
+  .wa svg { width: 17px; height: 17px; fill: currentColor; flex-shrink: 0; }
+
+  /* ═══ VISOR (lightbox / modal) ══════════════════════ */
+  .viewer {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.95);
-    z-index: 2000;
+    z-index: 200;
+    background: rgba(15,19,21,0.97);
     display: none;
     align-items: center;
     justify-content: center;
+    padding: clamp(1rem, 4vw, 3rem);
   }
 
-  .lightbox.open { display: flex; }
+  .viewer[open], .viewer.is-open { display: flex; }
 
-  .lightbox img {
-    max-width: 90vw;
-    max-height: 90vh;
-    border-radius: 12px;
+  .viewer-stage {
+    position: relative;
+    max-width: min(1100px, 100%);
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .viewer-stage img,
+  .viewer-stage video {
+    max-width: 100%;
+    max-height: 80vh;
+    width: auto;
+    height: auto;
     object-fit: contain;
   }
 
-  .lightbox-close {
+  .viewer-caption {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(233,231,225,0.6);
+    text-align: center;
+  }
+
+  .viewer-close {
     position: fixed;
-    top: 2rem;
-    right: 2rem;
-    background: rgba(255,255,255,0.1);
-    border: none;
-    color: white;
-    width: 44px; height: 44px;
-    border-radius: 50%;
-    font-size: 1.2rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* DELETE BUTTON */
-  .delete-btn {
-    position: absolute;
-    top: 0.6rem;
-    right: 0.6rem;
-    background: rgba(255,60,95,0.9);
-    border: none;
-    color: white;
-    width: 28px; height: 28px;
-    border-radius: 50%;
-    font-size: 0.9rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity 0.2s;
-    z-index: 10;
-  }
-
-  .portfolio-item:hover .delete-btn { opacity: 1; }
-
-  /* WHATSAPP FLOATING WIDGET */
-  .whatsapp-float {
-    position: fixed;
-    bottom: 1.8rem;
-    right: 1.8rem;
-    width: 60px;
-    height: 60px;
-    background: #25D366;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
-    z-index: 999;
-    transition: transform 0.25s, box-shadow 0.25s;
-    text-decoration: none;
-    animation: waPulse 2.5s infinite;
-  }
-
-  .whatsapp-float:hover {
-    transform: scale(1.08);
-    box-shadow: 0 8px 32px rgba(37, 211, 102, 0.55);
-    animation: none;
-  }
-
-  .whatsapp-float svg {
-    width: 32px;
-    height: 32px;
-    fill: white;
-  }
-
-  .whatsapp-tooltip {
-    position: absolute;
-    right: 72px;
-    top: 50%;
-    transform: translateY(-50%) translateX(8px);
-    background: var(--black);
-    color: var(--white);
-    padding: 0.6rem 1rem;
+    top: 1rem;
+    right: 1rem;
+    background: transparent;
+    border: 1px solid rgba(233,231,225,0.3);
+    color: var(--on-screen);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.55rem 0.9rem;
     border-radius: 100px;
-    font-size: 0.82rem;
-    font-weight: 500;
-    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .viewer-close:hover { border-color: var(--on-screen); }
+
+  /* ═══ REVELAÇÃO NO SCROLL ═══════════════════════════ */
+  .reveal {
     opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s, transform 0.25s;
-    border: 1px solid rgba(255,255,255,0.08);
+    transform: translateY(14px);
+    transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
   }
 
-  .whatsapp-tooltip::after {
-    content: '';
-    position: absolute;
-    right: -5px;
-    top: 50%;
-    transform: translateY(-50%) rotate(45deg);
-    width: 10px;
-    height: 10px;
-    background: var(--black);
-    border-right: 1px solid rgba(255,255,255,0.08);
-    border-top: 1px solid rgba(255,255,255,0.08);
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  /* ═══ RESPONSIVO ════════════════════════════════════ */
+  @media (max-width: 1000px) {
+    .wall { columns: 2; }
+    .about { grid-template-columns: 1fr; }
+    .about-figure { max-width: 380px; }
+    .head { grid-template-columns: 1fr; align-items: start; }
+    .track > li { grid-template-columns: 1fr; gap: 0.5rem; }
   }
 
-  .whatsapp-float:hover .whatsapp-tooltip {
-    opacity: 1;
-    transform: translateY(-50%) translateX(0);
+  @media (max-width: 720px) {
+    .nav-list li:not(.nav-hire-item) { display: none; }
+    .wall { columns: 1; }
+    .kits { grid-template-columns: 1fr; }
+    .transport { grid-template-columns: auto 1fr auto; }
+    .transport-btn.is-secondary { display: none; }
+    .hero-inner { padding-top: 6rem; }
+    .wa span { display: none; }
+    .wa { padding: 0.85rem; }
   }
 
-  @keyframes waPulse {
-    0%, 100% { box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4), 0 0 0 0 rgba(37, 211, 102, 0.5); }
-    50% { box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4), 0 0 0 14px rgba(37, 211, 102, 0); }
-  }
-
-  @media (max-width: 600px) {
-    .whatsapp-float { bottom: 1.2rem; right: 1.2rem; width: 54px; height: 54px; }
-    .whatsapp-float svg { width: 28px; height: 28px; }
-    .whatsapp-tooltip { display: none; }
-  }
-
-  /* TOAST */
-  .toast {
-    position: fixed;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%) translateY(100px);
-    background: var(--accent);
-    color: var(--black);
-    padding: 0.75rem 1.5rem;
-    border-radius: 100px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    z-index: 9999;
-    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
-  }
-
-  .toast.show { transform: translateX(-50%) translateY(0); }
-
-  /* RESPONSIVE */
-  @media (max-width: 900px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { display: none; }
-    #hero { padding: 0 1.5rem 4rem; }
-    .hero-bottom { flex-direction: column; align-items: flex-start; gap: 2rem; }
-    .hero-stats { align-self: flex-start; }
-    #sobre { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
-    .sobre-badge { bottom: 1rem; right: 1rem; }
-    #experiencia, #portfolio, #servicos, #contato { padding: 5rem 1.5rem; }
-    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
-    .exp-duration { display: none; }
-    .serv-grid { grid-template-columns: 1fr; }
-    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">TS.</div>
-  <ul class="nav-links">
-    <li><a href="#sobre">Sobre</a></li>
-    <li><a href="#experiencia">Experiência</a></li>
-    <li><a href="#portfolio">Portfólio</a></li>
-    <li><a href="#servicos">Serviços</a></li>
-    <li><a href="#contato" class="nav-cta">Contato</a></li>
-  </ul>
-</nav>
+<!-- ═══ NAV ═══ -->
+<header class="nav" id="nav">
+  <a class="nav-mark" href="#topo">Taina Sychocki <i>BC/SC</i></a>
+  <nav>
+    <ul class="nav-list">
+      <li><a href="#trabalho">Trabalho</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#ferramentas">Ferramentas</a></li>
+      <li><a href="#percurso">Percurso</a></li>
+      <li class="nav-hire-item"><a class="nav-hire" href="#contato">Contratar</a></li>
+    </ul>
+  </nav>
+</header>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-tag">
-    <span class="hero-tag-dot"></span>
-    Disponível para novos projetos
-  </div>
-  <h1 class="hero-name">
-    Taina<br>
-    <span>Sychocki</span>
-  </h1>
-  <div class="hero-bottom">
-    <p class="hero-desc">
-      <strong>Editor de Vídeo · Conteúdo para Redes Sociais</strong><br>
-      Produção Audiovisual em Balneário Camboriú, SC.<br>
-      Transformo ideias em conteúdo que conecta marcas com pessoas.
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="topo">
+  <video class="hero-video" id="heroVideo"
+         src="portfolio/casamento.mp4"
+         poster="portfolio/casamento.jpg"
+         muted loop playsinline autoplay preload="auto"
+         aria-label="Trecho de cobertura de casamento editada por Taina Sychocki"></video>
+  <div class="hero-veil"></div>
+
+  <div class="hero-inner">
+    <p class="eyebrow hero-eyebrow">
+      <s>●</s> Aceitando trabalho · Balneário Camboriú, SC
     </p>
-    <div class="hero-stats">
+    <h1 class="hero-title">Taina<span>Sychocki</span></h1>
+    <p class="hero-lede">
+      Cobertura de evento, reels para marca e ensaio em preto e branco.
+      <em>No começo da carreira</em> — e caprichando em cada corte por causa disso.
+    </p>
+  </div>
+
+  <div class="transport">
+    <span class="tc" id="timecode"><b>0:00</b> / 0:37</span>
+    <input class="scrub" id="scrub" type="range" min="0" max="1000" value="0" step="1"
+           aria-label="Avançar o vídeo de abertura">
+    <button class="transport-btn" id="soundBtn" type="button" aria-pressed="false">Som</button>
+    <button class="transport-btn is-secondary" id="playBtn" type="button">Pausar</button>
+    <span class="transport-slug">Tocando · Casamento — cobertura e edição</span>
+  </div>
+</section>
+
+<!-- ═══ TRABALHO ═══ -->
+<section class="band" id="trabalho">
+  <div class="band-inner">
+    <div class="head">
       <div>
-        <span class="hero-stat-num">7+</span>
-        <span class="hero-stat-label">Anos de<br>experiência</span>
+        <p class="eyebrow">Portfólio</p>
+        <h2>Trabalho</h2>
       </div>
+      <p>O que já está pronto e entregue. Clique em qualquer peça para ver em tamanho cheio.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtrar portfólio">
+      <button class="filter" type="button" data-filter="tudo" aria-pressed="true">Tudo</button>
+      <button class="filter" type="button" data-filter="video" aria-pressed="false">Vídeo</button>
+      <button class="filter" type="button" data-filter="foto" aria-pressed="false">Foto</button>
+      <button class="filter" type="button" data-filter="reel" aria-pressed="false">Reels</button>
+    </div>
+
+    <!--
+      COMO ADICIONAR UMA PEÇA
+      1. Coloque o arquivo em /portfolio/ (vídeo .mp4 + um poster .jpg)
+      2. Copie um bloco <figure class="frame"> abaixo e troque src, poster e a etiqueta
+         data-kind: "video" | "foto" | "reel"
+         data-ratio: "wide" (16:9) | "tall" (4:5) | "square" | ausente = 9:16
+    -->
+    <div class="wall" id="wall">
+
+      <figure class="frame frame-pick reveal" data-kind="video">
+        <div class="frame-media" data-ratio="wide" data-title="Casamento — cobertura e edição">
+          <video src="portfolio/casamento.mp4" poster="portfolio/casamento.jpg" muted loop playsinline preload="none"></video>
+          <span class="cue cue-pick">Destaque · 0:37</span>
+        </div>
+        <figcaption class="label">
+          <span class="label-title">Casamento — cobertura e edição</span>
+          <span class="label-meta">Vídeo · 1920×1080 · 0:37</span>
+        </figcaption>
+      </figure>
+
+      <figure class="frame reveal" data-kind="video">
+        <div class="frame-media" data-title="Showreel — cortes selecionados">
+          <video src="portfolio/showreel.mp4" poster="portfolio/showreel.jpg" muted loop playsinline preload="none"></video>
+          <span class="cue">0:31</span>
+        </div>
+        <figcaption class="label">
+          <span class="label-title">Showreel — cortes selecionados</span>
+          <span class="label-meta">Vídeo · vertical · 0:31</span>
+        </figcaption>
+      </figure>
+
+      <figure class="frame reveal" data-kind="foto">
+        <div class="frame-media" data-ratio="tall" data-title="Ensaio gestante — 1 de 4">
+          <img src="portfolio/mano1.jpeg" alt="Casal e filha rindo juntos, mãos sobre a barriga de gravidez, em preto e branco" loading="lazy">
+        </div>
+        <figcaption class="label">
+          <span class="label-title">Ensaio gestante — família</span>
+          <span class="label-meta">Foto · preto e branco · 1 de 4</span>
+        </figcaption>
+      </figure>
+
+      <!-- <figure class="frame reveal" data-kind="reel">
+        <div class="frame-media" data-ratio="reel">
+          <iframe src="https://www.instagram.com/reel/DYgGEMSN18s/embed/" loading="lazy" title="Reel no Instagram" allowfullscreen scrolling="no"></iframe>
+        </div>
+        <figcaption class="label">
+          <span class="label-title">Reel — conteúdo para marca</span>
+          <span class="label-meta">Instagram · vertical</span>
+        </figcaption>
+      </figure> -->
+
+      <figure class="frame reveal" data-kind="foto">
+        <div class="frame-media" data-ratio="tall" data-title="Ensaio gestante — 2 de 4">
+          <img src="portfolio/mano2.jpeg" alt="Ensaio gestante em preto e branco, família reunida em estúdio" loading="lazy">
+        </div>
+        <figcaption class="label">
+          <span class="label-title">Ensaio gestante — família</span>
+          <span class="label-meta">Foto · preto e branco · 2 de 4</span>
+        </figcaption>
+      </figure>
+
+      <figure class="frame reveal" data-kind="video">
+        <div class="frame-media" data-title="Cobertura de evento — versão vertical">
+          <video src="portfolio/producao-01.mp4" poster="portfolio/producao-01.jpg" muted loop playsinline preload="none"></video>
+          <span class="cue">1:06</span>
+        </div>
+        <figcaption class="label">
+          <span class="label-title">Cobertura de evento — versão vertical</span>
+          <span class="label-meta">Vídeo · vertical · 1:06</span>
+        </figcaption>
+      </figure>
+
+      <figure class="frame reveal" data-kind="foto">
+        <div class="frame-media" data-ratio="tall" data-title="Ensaio gestante — 3 de 4">
+          <img src="portfolio/mano3.jpeg" alt="Mãe grávida beijando a filha enquanto o pai beija a barriga, preto e branco" loading="lazy">
+        </div>
+        <figcaption class="label">
+          <span class="label-title">Ensaio gestante — família</span>
+          <span class="label-meta">Foto · preto e branco · 3 de 4</span>
+        </figcaption>
+      </figure>
+
+      <figure class="frame reveal" data-kind="reel">
+        <div class="frame-media" data-ratio="reel">
+          <iframe src="https://www.instagram.com/reel/DIbv5ZeOiUx/embed/" loading="lazy" title="Reel no Instagram" allowfullscreen scrolling="no"></iframe>
+        </div>
+        <figcaption class="label">
+          <span class="label-title">Reel — conteúdo para marca</span>
+          <span class="label-meta">Instagram · vertical</span>
+        </figcaption>
+      </figure>
+
+      <figure class="frame reveal" data-kind="foto">
+        <div class="frame-media" data-ratio="square" data-title="Ensaio gestante — 4 de 4">
+          <img src="portfolio/mano4.jpeg" alt="Detalhe do ensaio gestante em preto e branco" loading="lazy">
+        </div>
+        <figcaption class="label">
+          <span class="label-title">Ensaio gestante — família</span>
+          <span class="label-meta">Foto · preto e branco · 4 de 4</span>
+        </figcaption>
+      </figure>
+
+      <figure class="frame reveal" data-kind="video">
+        <div class="frame-media" data-title="Bastidores — estúdio">
+          <video src="portfolio/producao-02.mp4" poster="portfolio/producao-02.jpg" muted loop playsinline preload="none"></video>
+          <span class="cue">0:11</span>
+        </div>
+        <figcaption class="label">
+          <span class="label-title">Bastidores — estúdio</span>
+          <span class="label-meta">Vídeo · vertical · 0:11</span>
+        </figcaption>
+      </figure>
+
+      <figure class="frame reveal" data-kind="reel">
+        <div class="frame-media" data-ratio="reel">
+          <iframe src="https://www.instagram.com/reel/DNoJkM3gaMY/embed/" loading="lazy" title="Reel no Instagram" allowfullscreen scrolling="no"></iframe>
+        </div>
+        <figcaption class="label">
+          <span class="label-title">Reel — conteúdo para marca</span>
+          <span class="label-meta">Instagram · vertical</span>
+        </figcaption>
+      </figure>
+
+      <figure class="frame reveal" data-kind="foto">
+        <div class="frame-media" data-ratio="tall" data-title="Bastidores — captação em estúdio">
+          <img src="portfolio/foto-01.jpg" alt="Tela de câmera mostrando uma convidada durante gravação em estúdio de podcast" loading="lazy">
+        </div>
+        <figcaption class="label">
+          <span class="label-title">Bastidores — captação em estúdio</span>
+          <span class="label-meta">Foto · set de gravação</span>
+        </figcaption>
+      </figure>
+
+      <figure class="frame reveal" data-kind="reel">
+        <div class="frame-media" data-ratio="reel">
+          <iframe src="https://www.instagram.com/reel/DCK5lvlxOdL/embed/" loading="lazy" title="Reel no Instagram" allowfullscreen scrolling="no"></iframe>
+        </div>
+        <figcaption class="label">
+          <span class="label-title">Reel — conteúdo para marca</span>
+          <span class="label-meta">Instagram · vertical</span>
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <p class="wall-empty" id="wallEmpty" hidden>Nada nesta categoria — escolha outro filtro</p>
+  </div>
+</section>
+
+<!-- ═══ SOBRE ═══ -->
+<section class="band" id="sobre" style="background:var(--paper-2)">
+  <div class="band-inner">
+    <div class="head">
       <div>
-        <span class="hero-stat-num">3</span>
-        <span class="hero-stat-label">Empresas<br>atendidas</span>
+        <p class="eyebrow">Quem edita</p>
+        <h2>Estou começando,<br>e prefiro dizer isso.</h2>
       </div>
     </div>
-  </div>
-  <div class="scroll-hint">
-    <span>Scroll</span>
-    <div class="scroll-line"></div>
-  </div>
-</section>
 
-<!-- MARQUEE -->
-<div class="marquee-section">
-  <div class="marquee-track">
-    <div class="marquee-item"><span class="marquee-dot"></span> Edição de Vídeo</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Adobe Premiere</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Instagram Reels</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Adobe Photoshop</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Conteúdo para Redes Sociais</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> CapCut</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Produção Audiovisual</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Stories & Reels</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Captação de Imagens</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Cobertura de Eventos</div>
-    <!-- Repeat for seamless loop -->
-    <div class="marquee-item"><span class="marquee-dot"></span> Edição de Vídeo</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Adobe Premiere</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Instagram Reels</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Adobe Photoshop</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Conteúdo para Redes Sociais</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> CapCut</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Produção Audiovisual</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Stories & Reels</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Captação de Imagens</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Cobertura de Eventos</div>
-  </div>
-</div>
+    <div class="about">
+      <figure class="about-figure reveal">
+        <img src="portfolio/taina.jpg" alt="Taina Sychocki fotografando com teleobjetiva durante um evento">
+        <figcaption class="label">
+          <span class="label-title">Taina Sychocki</span>
+          <span class="label-meta">Cobertura de evento · Balneário Camboriú</span>
+        </figcaption>
+      </figure>
 
-<!-- SOBRE -->
-<section id="sobre">
-  <div>
-    <div class="section-label">Sobre mim</div>
-    <h2 class="sobre-heading">
-      Criatividade com<br>
-      <em>foco em resultados</em>
-    </h2>
-    <p class="sobre-text">
-      Profissional com <strong>experiência em produção de conteúdo e mídia digital</strong>, atuando principalmente com edição de vídeos, criação de conteúdo para redes sociais e captação de imagens.
-    </p>
-    <p class="sobre-text">
-      Tenho experiência com <strong>produção audiovisual para divulgação de produtos</strong>, cobertura de eventos, stories, conteúdo para Instagram e organização de equipes de mídia.
-    </p>
-    <p class="sobre-text">
-      Busco oportunidades na área de edição de vídeo, audiovisual e mídias digitais, contribuindo com <strong>criatividade, comunicação e foco em resultados</strong>.
-    </p>
-    <div class="skills-grid">
-      <span class="skill-tag">Adobe Premiere</span>
-      <span class="skill-tag">CapCut</span>
-      <span class="skill-tag">Photoshop</span>
-      <span class="skill-tag">Reels & Stories</span>
-      <span class="skill-tag">Captação de imagens</span>
-      <span class="skill-tag">Cobertura de eventos</span>
-      <span class="skill-tag">Instagram</span>
-      <span class="skill-tag">Gestão de equipe</span>
-      <span class="skill-tag">Conteúdo institucional</span>
-    </div>
-  </div>
-  <div class="sobre-visual">
-    <div class="sobre-card-main">
-      <div class="sobre-photo-placeholder">
-        <img src="https://lh3.googleusercontent.com/d/1z-MElrKH-iWek4u9jRqr3qOYDSIIvN0W" alt="Taina Sychocki" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;" />
+      <div class="about-body reveal">
+        <p>Vim das vendas e do trabalho de mídia: cobrindo evento, gravando produto, montando story pros outros. Foi ali que percebi que a parte que eu amava era a edição.</p>
+        <p>Hoje estudo pra valer. <em>DaVinci Resolve</em> para cortar e dar cor no vídeo, <em>Lightroom</em> e <em>Photoshop</em> para tratar foto. Não vou dizer que domino, porque ainda não domino — estou aprendendo, e todo trabalho que faço melhora o próximo.</p>
+        <p>O que eu já entrego com segurança: presença do começo ao fim do evento, material organizado, prazo cumprido e um olho que já sabe onde está o corte.</p>
+        <p class="quiet-note">
+          Se o seu projeto cabe em alguém no começo<br>
+          e que leva a sério — me chama.
+        </p>
       </div>
-    </div>
-    <div class="sobre-badge">
-      <span class="sobre-badge-num">7+</span>
-      <span class="sobre-badge-text">anos de exp.</span>
     </div>
   </div>
 </section>
 
-<!-- EXPERIÊNCIA -->
-<section id="experiencia">
-  <div class="exp-inner">
-    <div class="section-header">
+<!-- ═══ FERRAMENTAS ═══ -->
+<section class="band band-dark" id="ferramentas">
+  <div class="band-inner">
+    <div class="head">
       <div>
-        <div class="section-label">Carreira</div>
-        <h2 class="section-title">Experiência</h2>
+        <p class="eyebrow">Bancada</p>
+        <h2>Ferramentas</h2>
       </div>
+      <p>Separado em duas colunas honestas: o que eu já uso todo dia e o que eu estou aprendendo agora.</p>
     </div>
-    <div class="exp-grid">
 
-      <div class="exp-item">
-        <div class="exp-period">
-          <strong>jun 2025 — presente</strong>
-          Balneário Camboriú, SC
-        </div>
-        <div>
-          <div class="exp-title">Vendedor / Assistente de Mídia</div>
-          <div class="exp-company">CPR Motos</div>
-          <ul class="exp-bullets">
-            <li>Produção e edição de vídeos para redes sociais e divulgação de produtos</li>
-            <li>Criação de conteúdos audiovisuais voltados para mídias digitais</li>
-            <li>Captação de imagens e vídeos de motocicletas e produtos da loja</li>
-            <li>Apoio na divulgação da marca via Instagram e outras plataformas</li>
-            <li>Atendimento ao cliente e fechamento de vendas</li>
-          </ul>
-        </div>
-        <div class="exp-duration">1 ano</div>
+    <div class="kits">
+      <div class="reveal">
+        <p class="kit-name"><b>01</b> Uso no dia a dia</p>
+        <ul class="kit-list">
+          <li><span class="kit-tool">CapCut</span><span class="kit-for">Reels e stories</span></li>
+          <li><span class="kit-tool">Instagram</span><span class="kit-for">Publicação e formato</span></li>
+          <li><span class="kit-tool">Captação</span><span class="kit-for">Câmera e celular</span></li>
+          <li><span class="kit-tool">Cobertura de evento</span><span class="kit-for">Do início ao fim</span></li>
+        </ul>
       </div>
 
-      <div class="exp-item">
-        <div class="exp-period">
-          <strong>jun 2024 — mai 2025</strong>
-          Camboriú, SC
-        </div>
-        <div>
-          <div class="exp-title">Chefe de Mídia</div>
-          <div class="exp-company">Gideões Missionários da Última Hora</div>
-          <ul class="exp-bullets">
-            <li>Coordenação da equipe de mídia e distribuição de demandas operacionais</li>
-            <li>Edição de vídeos para conteúdos institucionais e redes sociais</li>
-            <li>Produção de conteúdos em formato stories e materiais para mídias digitais</li>
-            <li>Captação de imagens e cobertura de eventos</li>
-          </ul>
-        </div>
-        <div class="exp-duration">1 ano</div>
+      <div class="reveal">
+        <p class="kit-name"><b>02</b> Estudando agora</p>
+        <ul class="kit-list">
+          <li><span class="kit-tool">DaVinci Resolve</span><span class="kit-for">Corte e cor</span></li>
+          <li><span class="kit-tool">Adobe Lightroom</span><span class="kit-for">Tratamento de foto</span></li>
+          <li><span class="kit-tool">Adobe Photoshop</span><span class="kit-for">Retoque e arte</span></li>
+          <li><span class="kit-tool">Adobe Premiere</span><span class="kit-for">Edição longa</span></li>
+        </ul>
       </div>
-
-      <div class="exp-item">
-        <div class="exp-period">
-          <strong>mar 2022 — jun 2025</strong>
-          Balneário Camboriú, SC
-        </div>
-        <div>
-          <div class="exp-title">Responsável por Marketing Online e Vendedora</div>
-          <div class="exp-company">JC Distribuidora</div>
-          <ul class="exp-bullets">
-            <li>Produção de fotos de produtos para divulgação e apoio às vendas</li>
-            <li>Controle e organização de produtos e estoque</li>
-            <li>Suporte no relacionamento com clientes e apresentação de produtos</li>
-            <li>Colaboração nas demandas operacionais e comerciais da empresa</li>
-          </ul>
-        </div>
-        <div class="exp-duration">3 anos 4 meses</div>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-period">
-          <strong>fev 2019 — fev 2022</strong>
-          Balneário Camboriú, SC
-        </div>
-        <div>
-          <div class="exp-title">Gerente de Vendas</div>
-          <div class="exp-company">Maciel Motos</div>
-          <ul class="exp-bullets">
-            <li>Atendimento ao cliente e fechamento de vendas</li>
-            <li>Organização da loja e suporte às operações do dia a dia</li>
-            <li>Controle e organização de peças e produtos em estoque</li>
-            <li>Apoio na gestão do ambiente comercial</li>
-          </ul>
-        </div>
-        <div class="exp-duration">3 anos 1 mês</div>
-      </div>
-
     </div>
   </div>
 </section>
 
-<!-- PORTFÓLIO -->
-<section id="portfolio">
-  <div class="section-label">Meu trabalho</div>
-  <h2 class="section-title">Portfólio</h2>
-
-  <div class="portfolio-tabs">
-    <button class="tab-btn active" onclick="filterPortfolio('todos', this)">Todos</button>
-    <button class="tab-btn" onclick="filterPortfolio('video', this)">Vídeos</button>
-    <button class="tab-btn" onclick="filterPortfolio('foto', this)">Fotos</button>
-    <button class="tab-btn" onclick="filterPortfolio('social', this)">Redes Sociais</button>
-    <button class="tab-btn" onclick="filterPortfolio('institucional', this)">Institucional</button>
-  </div>
-
-  <!--
-  ───────────────────────────────────────────────────────────────
-  COMO ADICIONAR CONTEÚDO
-  1. Coloque o arquivo em /portfolio/  (vídeo .mp4 vertical + um poster .jpg)
-  2. Duplique um card abaixo e ajuste src/poster, data-type e data-cat
-     data-type: "video" ou "foto"  ·  data-cat: "social", "foto" ou "institucional"
-  ───────────────────────────────────────────────────────────────
-  -->
-
-  <div class="portfolio-groups" id="portfolioGroups">
-
-    <!-- ═══════════ PRODUÇÕES ═══════════ -->
-    <div class="portfolio-group">
-      <div class="portfolio-group-label">Produções <span class="gl-count">selecionadas</span></div>
-      <div class="portfolio-grid">
-
-        <!-- DESTAQUE — showreel -->
-        <div class="portfolio-item portfolio-featured" data-type="video" data-cat="institucional">
-          <span class="reel-badge">★ Destaque</span>
-          <video src="portfolio/showreel.mp4" poster="portfolio/showreel.jpg" muted playsinline preload="none"></video>
-          <div class="play-btn"></div>
-          <div class="portfolio-item-overlay"><div>
-            <div class="portfolio-item-type">▶ Showreel</div>
-            <div class="portfolio-item-label">Showreel · Produção Audiovisual</div>
-          </div></div>
-        </div>
-
-        <div class="portfolio-item" data-type="video" data-cat="social">
-          <span class="reel-badge">▶ Vídeo</span>
-          <video src="portfolio/producao-01.mp4" poster="portfolio/producao-01.jpg" muted playsinline preload="none"></video>
-          <div class="play-btn"></div>
-          <div class="portfolio-item-overlay"><div>
-            <div class="portfolio-item-type">▶ Vídeo</div>
-            <div class="portfolio-item-label">Casamento · Cobertura de Evento</div>
-          </div></div>
-        </div>
-
-        <div class="portfolio-item" data-type="video" data-cat="social">
-          <span class="reel-badge">▶ Vídeo</span>
-          <video src="portfolio/producao-02.mp4" poster="portfolio/producao-02.jpg" muted playsinline preload="none"></video>
-          <div class="play-btn"></div>
-          <div class="portfolio-item-overlay"><div>
-            <div class="portfolio-item-type">▶ Vídeo</div>
-            <div class="portfolio-item-label">Bastidores · Estúdio</div>
-          </div></div>
-        </div>
-
-        <div class="portfolio-item" data-type="foto" data-cat="foto">
-          <span class="reel-badge">📷 Foto</span>
-          <img src="portfolio/foto-01.jpg" alt="Captação fotográfica — Taina Sychocki" loading="lazy" />
-          <div class="portfolio-item-overlay"><div>
-            <div class="portfolio-item-type">📷 Foto</div>
-            <div class="portfolio-item-label">Bastidores · Captação</div>
-          </div></div>
-        </div>
-
+<!-- ═══ PERCURSO ═══ -->
+<section class="band" id="percurso">
+  <div class="band-inner">
+    <div class="head">
+      <div>
+        <p class="eyebrow">De onde eu venho</p>
+        <h2>Percurso</h2>
       </div>
+      <p>Sete anos de loja, atendimento e mídia — a base que me ensinou prazo, cliente e organização.</p>
     </div>
 
-    <!-- ═══════════ REELS DO INSTAGRAM ═══════════ -->
-    <div class="portfolio-group">
-      <div class="portfolio-group-label">Reels no Instagram</div>
-      <div class="portfolio-grid">
-
-        <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
-          <span class="reel-badge">▶ Reel</span>
-          <iframe src="https://www.instagram.com/reel/DIHM1k7uVD9/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+    <ul class="track">
+      <li class="reveal">
+        <div class="track-when"><b>jun 2025 — hoje</b> Balneário Camboriú, SC</div>
+        <div>
+          <p class="track-role">Vendedora e assistente de mídia</p>
+          <p class="track-where">CPR Motos</p>
+          <p class="track-what">Gravo e edito os vídeos de produto da loja, cuido da captação das motos e ajudo a manter o Instagram rodando — junto com o atendimento e a venda no balcão.</p>
         </div>
-
-        <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
-          <span class="reel-badge">▶ Reel</span>
-          <iframe src="https://www.instagram.com/reel/DIbv5ZeOiUx/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+      </li>
+      <li class="reveal">
+        <div class="track-when"><b>jun 2024 — mai 2025</b> Camboriú, SC</div>
+        <div>
+          <p class="track-role">Chefe de mídia</p>
+          <p class="track-where">Gideões Missionários da Última Hora</p>
+          <p class="track-what">Coordenei a equipe de mídia e dividi as demandas do dia. Editei vídeo institucional, produzi stories e cobri eventos do começo ao fim.</p>
         </div>
-
-        <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
-          <span class="reel-badge">▶ Reel</span>
-          <iframe src="https://www.instagram.com/reel/DHSJa55uO4n/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+      </li>
+      <li class="reveal">
+        <div class="track-when"><b>mar 2022 — jun 2025</b> Balneário Camboriú, SC</div>
+        <div>
+          <p class="track-role">Marketing online e vendas</p>
+          <p class="track-where">JC Distribuidora</p>
+          <p class="track-what">Fotografei produto para divulgação, organizei estoque e apresentei o catálogo para os clientes.</p>
         </div>
-
-        <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
-          <span class="reel-badge">▶ Reel</span>
-          <iframe src="https://www.instagram.com/reel/DFX2LMAOJgD/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+      </li>
+      <li class="reveal">
+        <div class="track-when"><b>fev 2019 — fev 2022</b> Balneário Camboriú, SC</div>
+        <div>
+          <p class="track-role">Gerente de vendas</p>
+          <p class="track-where">Maciel Motos</p>
+          <p class="track-what">Atendimento, fechamento de venda e organização da loja e do estoque de peças.</p>
         </div>
-
-        <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
-          <span class="reel-badge">▶ Reel</span>
-          <iframe src="https://www.instagram.com/reel/DCIpPyRuFsP/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
-        </div>
-
-        <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
-          <span class="reel-badge">▶ Reel</span>
-          <iframe src="https://www.instagram.com/reel/C6cYJxkRe5c/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
-        </div>
-
-        <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
-          <span class="reel-badge">▶ Reel</span>
-          <iframe src="https://www.instagram.com/reel/DNoJkM3gaMY/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
-        </div>
-
-        <div class="portfolio-item portfolio-item-reel" data-type="video" data-cat="social">
-          <span class="reel-badge">▶ Reel</span>
-          <iframe src="https://www.instagram.com/reel/DCK5lvlxOdL/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
-        </div>
-
-      </div>
-    </div>
-
-  </div>
-
-  <!-- PORTFÓLIO VAZIO — aparece quando o filtro não tem itens -->
-  <div class="portfolio-empty" id="portfolioEmpty" style="display:none">
-    <div class="empty-icon">🎬</div>
-    <p class="empty-title">Nenhum item nesta categoria</p>
-    <p class="empty-sub">Selecione outra aba acima</p>
+      </li>
+    </ul>
   </div>
 </section>
 
-<!-- SERVIÇOS -->
-<section id="servicos">
-  <div class="serv-inner">
-    <div class="section-label">O que faço</div>
-    <h2 class="section-title">Serviços</h2>
-    <div class="serv-grid">
+<!-- ═══ CONTATO ═══ -->
+<section class="band" id="contato" style="background:var(--paper-2)">
+  <div class="band-inner hire">
+    <p class="eyebrow">Próximo projeto</p>
+    <h2>Vamos<em>gravar?</em></h2>
+    <p>Me conta o que você precisa — evento, reel, ensaio — e eu respondo no mesmo dia com prazo e valor.</p>
 
-      <div class="serv-card">
-        <span class="serv-icon">🎬</span>
-        <div class="serv-title">Edição de Vídeo</div>
-        <p class="serv-desc">Edição profissional de vídeos para redes sociais, conteúdo institucional, reels, stories e materiais de divulgação.</p>
-        <div class="serv-tools">
-          <span class="serv-tool">Premiere</span>
-          <span class="serv-tool">CapCut</span>
-          <span class="serv-tool">Reels</span>
-        </div>
-      </div>
+    <div class="hire-actions">
+      <a class="btn btn-solid" href="https://wa.me/5547997573219" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <a class="btn btn-line" href="mailto:tainasychocki10@gmail.com">Enviar e-mail</a>
+    </div>
 
-      <div class="serv-card">
-        <span class="serv-icon">📸</span>
-        <div class="serv-title">Captação de Imagens</div>
-        <p class="serv-desc">Fotografia de produtos, cobertura de eventos e captação de imagens para divulgação de marcas e empresas.</p>
-        <div class="serv-tools">
-          <span class="serv-tool">Photoshop</span>
-          <span class="serv-tool">Produtos</span>
-          <span class="serv-tool">Eventos</span>
-        </div>
-      </div>
-
-      <div class="serv-card">
-        <span class="serv-icon">📱</span>
-        <div class="serv-title">Conteúdo para Redes Sociais</div>
-        <p class="serv-desc">Criação de conteúdo estratégico para Instagram, com foco em engajamento e identidade visual de marcas.</p>
-        <div class="serv-tools">
-          <span class="serv-tool">Instagram</span>
-          <span class="serv-tool">Stories</span>
-          <span class="serv-tool">Feed</span>
-        </div>
-      </div>
-
+    <div class="card-lines">
+      <a href="https://wa.me/5547997573219" target="_blank" rel="noopener">
+        <span class="eyebrow">WhatsApp</span>
+        <span>(47) 99757-3219</span>
+      </a>
+      <a href="mailto:tainasychocki10@gmail.com">
+        <span class="eyebrow">E-mail</span>
+        <span>tainasychocki10@gmail.com</span>
+      </a>
+      <a href="https://www.linkedin.com/in/taina-sychocki-097162330" target="_blank" rel="noopener">
+        <span class="eyebrow">LinkedIn</span>
+        <span>Taina Sychocki</span>
+      </a>
+      <a href="https://maps.google.com/?q=Balne%C3%A1rio+Cambori%C3%BA+SC" target="_blank" rel="noopener">
+        <span class="eyebrow">Base</span>
+        <span>Balneário Camboriú, SC</span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- CONTATO -->
-<section id="contato">
-  <div class="section-label" style="justify-content:center">Vamos trabalhar juntos</div>
-  <h2 class="contato-heading">
-    Pronta para o<br>
-    <span>próximo projeto.</span>
-  </h2>
-  <p class="contato-sub">Se você procura uma profissional criativa, organizada e com foco em resultados, vamos conversar.</p>
-
-  <div class="contato-actions">
-    <a href="mailto:tainasychocki10@gmail.com" class="btn-primary" id="emailBtn">
-      ✉️ Enviar e-mail
-    </a>
-    <a href="https://wa.me/5547997573219" target="_blank" class="btn-secondary">
-      💬 WhatsApp
-    </a>
-    <a href="https://www.linkedin.com/in/taina-sychocki-097162330" target="_blank" class="btn-secondary">
-      LinkedIn →
-    </a>
+<!-- ═══ RODAPÉ ═══ -->
+<footer class="foot">
+  <div class="foot-inner">
+    <span><b>Taina Sychocki</b> — edição de vídeo e foto</span>
+    <span>Balneário Camboriú, SC · 2026</span>
   </div>
-
-  <div class="contato-links">
-    <a href="mailto:tainasychocki10@gmail.com" class="contato-link" id="emailLink">
-      <span class="contato-link-label">E-mail</span>
-      <span class="contato-link-value" id="emailDisplay">tainasychocki10@gmail.com</span>
-    </a>
-    <a href="#" class="contato-link">
-      <span class="contato-link-label">Localização</span>
-      <span class="contato-link-value">Balneário Camboriú, SC</span>
-    </a>
-    <a href="https://wa.me/5547997573219" target="_blank" class="contato-link">
-      <span class="contato-link-label">WhatsApp</span>
-      <span class="contato-link-value">(47) 99757-3219</span>
-    </a>
-    <a href="https://www.linkedin.com/in/taina-sychocki-097162330" target="_blank" class="contato-link">
-      <span class="contato-link-label">LinkedIn</span>
-      <span class="contato-link-value">Taina Sychocki</span>
-    </a>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo">Taina Sychocki</div>
-  <div class="footer-copy">© 2025 · Editor de Vídeo & Produção Audiovisual</div>
 </footer>
 
-<!-- WHATSAPP FLOATING WIDGET -->
-<a href="https://wa.me/5547997573219" target="_blank" class="whatsapp-float" aria-label="Falar no WhatsApp">
-  <span class="whatsapp-tooltip">Fale comigo no WhatsApp</span>
-  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+<!-- ═══ WHATSAPP ═══ -->
+<a class="wa" href="https://wa.me/5547997573219" target="_blank" rel="noopener">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
     <path d="M16.003 0C7.166 0 .005 7.16.005 15.997c0 2.823.738 5.583 2.144 8.018L0 32l8.196-2.144a15.93 15.93 0 0 0 7.807 1.99h.007C24.838 31.846 32 24.685 32 15.85 32 7.014 24.838 0 16.003 0zm0 29.13h-.005a13.16 13.16 0 0 1-6.703-1.834l-.481-.286-4.864 1.275 1.298-4.74-.313-.486a13.121 13.121 0 0 1-2.013-7.062c.002-7.262 5.91-13.169 13.18-13.169 3.52 0 6.829 1.371 9.317 3.86a13.075 13.075 0 0 1 3.856 9.32c-.003 7.263-5.91 13.122-13.272 13.122zm7.225-9.819c-.396-.198-2.342-1.155-2.706-1.287-.363-.132-.627-.198-.89.198-.265.396-1.022 1.287-1.253 1.551-.231.264-.462.297-.858.099-.396-.198-1.672-.616-3.184-1.964-1.177-1.05-1.972-2.347-2.203-2.743-.231-.396-.025-.61.173-.808.178-.177.396-.462.594-.693.198-.231.264-.396.396-.66.132-.264.066-.495-.033-.693-.099-.198-.89-2.146-1.22-2.939-.321-.772-.648-.667-.89-.68-.231-.012-.495-.014-.759-.014-.264 0-.693.099-1.056.495-.363.396-1.386 1.353-1.386 3.301 0 1.948 1.419 3.829 1.617 4.093.198.264 2.792 4.262 6.766 5.977.946.408 1.683.652 2.258.835.948.302 1.811.259 2.493.157.761-.113 2.342-.957 2.673-1.881.33-.924.33-1.716.231-1.881-.099-.165-.363-.264-.759-.462z"/>
   </svg>
+  <span>WhatsApp</span>
 </a>
 
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
-  <img id="lightboxImg" src="" alt="" />
-</div>
-
-<!-- VIDEO MODAL -->
-<div class="modal-overlay" id="videoModal" onclick="closeVideoModal(event)">
-  <div class="modal-content">
-    <button class="modal-close" onclick="closeVideoModal()">✕ Fechar</button>
-    <video id="modalVideo" controls></video>
-  </div>
+<!-- ═══ VISOR ═══ -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Peça em tamanho cheio">
+  <button class="viewer-close" id="viewerClose" type="button">Fechar (Esc)</button>
+  <div class="viewer-stage" id="viewerStage"></div>
 </div>
 
 <script>
-  // ─── FILTRO DE PORTFÓLIO ───────────────────────────────────
-  function filterPortfolio(filter, btn) {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+(function () {
+  'use strict';
 
-    const items = document.querySelectorAll('.portfolio-grid .portfolio-item');
-    let visible = 0;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    items.forEach(el => {
-      const type = el.dataset.type;
-      const cat  = el.dataset.cat;
-      const show = filter === 'todos' || type === filter || cat === filter;
-      el.style.display = show ? '' : 'none';
-      if (show) visible++;
-    });
+  /* ── Nav encosta no papel ao sair do hero ─────────── */
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('topo');
 
-    // Esconde grupos (e seus títulos) que ficaram sem itens visíveis
-    document.querySelectorAll('.portfolio-group').forEach(group => {
-      const hasVisible = [...group.querySelectorAll('.portfolio-item')]
-        .some(el => el.style.display !== 'none');
-      group.style.display = hasVisible ? '' : 'none';
-    });
-
-    document.getElementById('portfolioEmpty').style.display = visible === 0 ? 'flex' : 'none';
+  function dock() {
+    nav.classList.toggle('is-docked', window.scrollY > hero.offsetHeight - 72);
   }
 
-  // ─── LIGHTBOX (fotos) ─────────────────────────────────────
-  function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
+  dock();
+  window.addEventListener('scroll', dock, { passive: true });
+  window.addEventListener('resize', dock);
+
+  /* ── Transporte do vídeo de abertura ─────────────── */
+  var video   = document.getElementById('heroVideo');
+  var scrub   = document.getElementById('scrub');
+  var tc      = document.getElementById('timecode');
+  var sound   = document.getElementById('soundBtn');
+  var play    = document.getElementById('playBtn');
+
+  function stamp(s) {
+    s = Math.max(0, Math.floor(s || 0));
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   }
 
-  // ─── MODAL DE VÍDEO ───────────────────────────────────────
-  function closeVideoModal(e) {
-    const modal = document.getElementById('videoModal');
-    if (!e || e.target === modal || e.currentTarget === modal) {
-      modal.classList.remove('open');
-      document.getElementById('modalVideo').pause();
+  function paint() {
+    var total = video.duration;
+    if (!total || !isFinite(total)) return;
+    var pct = (video.currentTime / total) * 100;
+    scrub.style.setProperty('--progress', pct + '%');
+    scrub.value = Math.round(pct * 10);
+    tc.innerHTML = '<b>' + stamp(video.currentTime) + '</b> / ' + stamp(total);
+  }
+
+  video.addEventListener('timeupdate', paint);
+  video.addEventListener('loadedmetadata', paint);
+
+  scrub.addEventListener('input', function () {
+    if (video.duration) video.currentTime = (scrub.value / 1000) * video.duration;
+  });
+
+  sound.addEventListener('click', function () {
+    video.muted = !video.muted;
+    sound.textContent = video.muted ? 'Som' : 'Mudo';
+    sound.setAttribute('aria-pressed', String(!video.muted));
+  });
+
+  play.addEventListener('click', function () {
+    if (video.paused) {
+      delete video.dataset.held;
+      video.play();
+      play.textContent = 'Pausar';
+    } else {
+      video.dataset.held = '1';   // pausa pedida pela pessoa — não retomar sozinho
+      video.pause();
+      play.textContent = 'Tocar';
     }
+  });
+
+  // O vídeo é o conteúdo de abertura — toca sempre, com o controle de pausa ao lado.
+  function start() {
+    var kick = video.play();
+    if (kick && kick.catch) kick.catch(function () { play.textContent = 'Tocar'; });
   }
 
-  // ─── CLIQUE NOS ITENS DO PORTFÓLIO ────────────────────────
-  document.querySelectorAll('.portfolio-grid .portfolio-item').forEach(el => {
-    if (el.querySelector('iframe')) return; // Reels do Instagram cuidam do próprio clique
-    el.addEventListener('click', () => {
-      const type = el.dataset.type;
-      if (type === 'video') {
-        const src = el.querySelector('video').src;
-        const mv = document.getElementById('modalVideo');
-        mv.src = src;
-        document.getElementById('videoModal').classList.add('open');
-        mv.play();
+  start();
+  video.addEventListener('canplay', function () { if (video.paused && !video.dataset.held) start(); });
+
+  // Se o autoplay for bloqueado pelo navegador, o primeiro toque na página destrava.
+  ['pointerdown', 'keydown'].forEach(function (evt) {
+    document.addEventListener(evt, function once() {
+      if (video.paused && !video.dataset.held) start();
+      document.removeEventListener(evt, once);
+    }, { once: true });
+  });
+
+  /* ── Filtro da parede ────────────────────────────── */
+  var filters = [].slice.call(document.querySelectorAll('.filter'));
+  var frames  = [].slice.call(document.querySelectorAll('#wall .frame'));
+  var empty   = document.getElementById('wallEmpty');
+
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var pick = btn.dataset.filter;
+      filters.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+
+      var shown = 0;
+      frames.forEach(function (f) {
+        var on = pick === 'tudo' || f.dataset.kind === pick;
+        f.hidden = !on;
+        if (on) shown++;
+      });
+      empty.hidden = shown > 0;
+    });
+  });
+
+  /* ── Prévia ao passar o mouse ────────────────────── */
+  if (!calm) {
+    document.querySelectorAll('#wall .frame-media > video').forEach(function (v) {
+      var box = v.parentElement;
+      box.addEventListener('mouseenter', function () {
+        v.play().catch(function () {});
+      });
+      box.addEventListener('mouseleave', function () {
+        v.pause();
+        v.currentTime = 0;
+      });
+    });
+  }
+
+  /* ── Visor ───────────────────────────────────────── */
+  var viewer = document.getElementById('viewer');
+  var stage  = document.getElementById('viewerStage');
+  var lastFocus = null;
+
+  function open(node, caption) {
+    stage.innerHTML = '';
+    stage.appendChild(node);
+    var cap = document.createElement('p');
+    cap.className = 'viewer-caption';
+    cap.textContent = caption;
+    stage.appendChild(cap);
+    viewer.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('viewerClose').focus();
+  }
+
+  function close() {
+    viewer.classList.remove('is-open');
+    stage.innerHTML = '';
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.querySelectorAll('#wall .frame-media').forEach(function (box) {
+    if (box.querySelector('iframe')) return;  // o reel toca no próprio card
+
+    box.tabIndex = 0;
+    box.setAttribute('role', 'button');
+    box.setAttribute('aria-label', 'Abrir ' + (box.dataset.title || 'peça'));
+
+    function launch() {
+      lastFocus = box;
+      var src = box.querySelector('video, img');
+      var node;
+      if (src.tagName === 'VIDEO') {
+        node = document.createElement('video');
+        node.src = src.getAttribute('src');
+        node.controls = true;
+        node.autoplay = true;
+        node.playsInline = true;
       } else {
-        const src = el.querySelector('img').src;
-        document.getElementById('lightboxImg').src = src;
-        document.getElementById('lightbox').classList.add('open');
+        node = document.createElement('img');
+        node.src = src.getAttribute('src');
+        node.alt = src.alt;
       }
-    });
-  });
-
-  // Mostrar/esconder empty state inicial
-  const hasItems = document.querySelectorAll('.portfolio-grid .portfolio-item').length > 0;
-  document.getElementById('portfolioEmpty').style.display = hasItems ? 'none' : 'flex';
-
-  // ─── SCROLL ANIMATIONS ────────────────────────────────────
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.style.opacity = '1';
-        e.target.style.transform = 'translateY(0)';
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.exp-item, .serv-card').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-    observer.observe(el);
-  });
-
-  // ─── TECLADO ──────────────────────────────────────────────
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      closeLightbox();
-      closeVideoModal({ target: document.getElementById('videoModal') });
+      open(node, box.dataset.title || '');
     }
+
+    box.addEventListener('click', launch);
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); launch(); }
+    });
   });
+
+  document.getElementById('viewerClose').addEventListener('click', close);
+  viewer.addEventListener('click', function (e) { if (e.target === viewer) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && viewer.classList.contains('is-open')) close();
+  });
+
+  /* ── Revelação no scroll ─────────────────────────── */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+})();
 </script>
 </body>
 </html>
